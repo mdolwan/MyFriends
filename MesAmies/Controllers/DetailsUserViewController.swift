@@ -42,6 +42,7 @@ class DetailsUserViewController: UIViewController {
         self.anyPhoto = sender.tag
         openAlert()
     }
+    // Go to Messanger
     @IBAction func goToMessanger(_ sender: Any) {
         let goToMessenger = storyboard?.instantiateViewController(withIdentifier: "MessengerVC") as! MessengerViewController
         goToMessenger.friendName = self.friendName
