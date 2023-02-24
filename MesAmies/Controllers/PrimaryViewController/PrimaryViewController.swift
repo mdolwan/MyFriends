@@ -167,22 +167,9 @@ extension PrimaryViewController{
     func addButtonToNavigation(compte:Bool, refresh: Bool, favorite: Bool ){
         var navigatorbarButton :[UIBarButtonItem] = [UIBarButtonItem]()
         if compte{
-            let button = UIButton()
-            button.frame = CGRectMake(0, 0, 40, 40)
-            let image = UIImage(named: "myCompte")
-            UIGraphicsBeginImageContextWithOptions(button.frame.size, false, image!.scale)
-            let rect  = CGRectMake(0, 0, button.frame.size.width, button.frame.size.height)
-            UIBezierPath(roundedRect: rect, cornerRadius: rect.width/2).addClip()
-            image!.draw(in: rect)
-            let newImage = UIGraphicsGetImageFromCurrentImageContext()
-            UIGraphicsEndImageContext()
-            let color = UIColor(patternImage: newImage!)
-            button.backgroundColor = color
-            button.layer.cornerRadius = 0.5 * button.bounds.size.width
-            button.addTarget(self, action: #selector(playTapped), for: [.touchUpInside])
-            let barButton = UIBarButtonItem()
-            barButton.customView = button
-            navigatorbarButton.append(barButton)
+            let compteImage = UIImage(named: "myCompte")!
+            let compteButton = UIBarButtonItem(image: compteImage,  style: .plain, target: self, action: #selector(playTapped))
+            navigatorbarButton.append(compteButton)
         }
         if refresh{
             let refreshImage = UIImage(named: "refresh")!
