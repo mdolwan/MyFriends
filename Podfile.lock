@@ -1,20 +1,34 @@
 PODS:
   - Alamofire (5.6.1)
   - IQKeyboardManagerSwift (6.5.10)
+  - SDWebImage (5.15.2):
+    - SDWebImage/Core (= 5.15.2)
+  - SDWebImage/Core (5.15.2)
+  - Socket.IO-Client-Swift (16.0.1):
+    - Starscream (~> 4.0)
+  - Starscream (4.0.4)
 
 DEPENDENCIES:
   - Alamofire (~> 5.2)
   - IQKeyboardManagerSwift
+  - SDWebImage (~> 5.0)
+  - Socket.IO-Client-Swift (~> 16.0.1)
 
 SPEC REPOS:
   trunk:
     - Alamofire
     - IQKeyboardManagerSwift
+    - SDWebImage
+    - Socket.IO-Client-Swift
+    - Starscream
 
 SPEC CHECKSUMS:
   Alamofire: 87bd8c952f9a4454320fce00d9cc3de57bcadaf5
   IQKeyboardManagerSwift: 52962c76ab33532f15ad9f3ff4e5715eda5335bb
+  SDWebImage: 8ab87d4b3e5cc4927bd47f78db6ceb0b94442577
+  Socket.IO-Client-Swift: c116d6dc9fd6be9c259bacfe143f8725bce7d79e
+  Starscream: 5178aed56b316f13fa3bc55694e583d35dd414d9
 
-PODFILE CHECKSUM: f9ddc28e4afe62ae1da6640efffa3740e878f794
+PODFILE CHECKSUM: 7f70dddcbfe62717628af1f815dc32fb3b3d8fb0
 
 COCOAPODS: 1.11.3

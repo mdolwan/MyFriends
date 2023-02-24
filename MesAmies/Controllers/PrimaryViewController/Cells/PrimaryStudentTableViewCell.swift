@@ -9,8 +9,11 @@ import UIKit
 
 class PrimaryStudentTableViewCell: UITableViewCell {
     
-    @IBOutlet weak var studentPrimaryIdLabel: UILabel!
+   // @IBOutlet weak var studentPrimaryIdLabel: UILabel!
+    @IBOutlet weak var allSchoolsOfStudent: UILabel!
+    @IBOutlet weak var photoProfile: UIImageView!
     @IBOutlet weak var studentPrimaryNameLabel: UILabel!
+    var text = String()
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -24,10 +27,13 @@ class PrimaryStudentTableViewCell: UITableViewCell {
 }
 extension PrimaryStudentTableViewCell{
     
-    func configure(with studentName: String, and studentId: Int ) {
-        
-        studentPrimaryNameLabel.text = " " + studentName
-        studentPrimaryIdLabel.text = " " + String(studentId)
+    func configure(with studentName: String, and studentId: Int, schools: String ) {
+
+        studentPrimaryNameLabel.text = studentName
+        allSchoolsOfStudent.text = schools
+        photoProfile.load(userId: String(studentId), false)
+        photoProfile.makeRounded(0)
+        photoProfile.blur()
     }
 }
 

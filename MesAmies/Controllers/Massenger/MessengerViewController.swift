@@ -20,17 +20,19 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
     var lastTime = ""
     var page = 0
     var senderName = UserDefaults.standard.string(forKey: "pseudo")!
-    let apiMessanger = "getMessages.php"
-    // variable to save the last position visited, default to zero
+    let apiMessanger = "getNewMessages.php"
     private var lastContentOffset: CGFloat = 0
-    
+    @IBOutlet weak var stackMessageTextField: UIStackView!
     @IBOutlet weak var messangerTableView: UITableView!
     @IBOutlet weak var messageTextField: UITextView!
+    @IBOutlet weak var sendButton: UIButton!
     @IBOutlet weak var tabBarLabel: UILabel!
     var myActivityIndicator: UIActivityIndicatorView! = UIActivityIndicatorView()
     
     override func viewDidLoad() {
         super.viewDidLoad()
+       // createFloatButton()
+        addSendButton()
         messangerTableView.delegate = self
         messangerTableView.dataSource = self
         messangerTableView.separatorStyle = .none
@@ -43,7 +45,6 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
         RequestService.userMessangerId.removeAll()
         RequestService.userMessage.removeAll()
         RequestService.messageTime.removeAll()
-       // RequestService.messageDate.removeAll()
         // MARK: - Get All Messages
         createActivityIndicator()
         let parameters: Parameters = [
@@ -57,6 +58,7 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
                 DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: { [self] in
                     for i in 0...getMessage.count-1 {
                         if (getMessage[i].fromID != "-1"){
+                           
                             RequestService.chatId.append(Int(getMessage[i].messegeID)!)
                             RequestService.userMessangerId.append(getMessage[i].fromID)
                             RequestService.userMessage.append(getMessage[i].message)
@@ -70,7 +72,6 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
                     RequestService.chatId = RequestService.chatId.reversed()
                     RequestService.userMessangerId = RequestService.userMessangerId.reversed()
                     RequestService.userMessage = RequestService.userMessage.reversed()
-                   // RequestService.messageDate = RequestService.messageDate.reversed()
                     RequestService.messageTime = RequestService.messageTime.reversed()
                     firstTime = RequestService.messageTime.first!
                     lastTime = RequestService.messageTime.last!
@@ -102,44 +103,21 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         navigationController?.hidesBarsOnTap = false
-    }
-    // MARK: - Navigation
-    @IBAction func sendMessageButton(_ sender: UIButton) {
-        
-        if messageTextField.text.isEmpty { return }
-        let userId = friendId
-        let FromId = Int(UserDefaults.standard.string(forKey: "id")!)
-        let Text = messageTextField.text!
-        
-        let parameters: Parameters = [
-            "FromId":FromId as Any,
-            "ToId": userId,
-            "Text": Text as Any
-        ]
-        let api = "addMessage.php"
-      
-        repository.sendCurrentMessage(url: api, method: .post, parameters: parameters) { dataResponse in
-            switch dataResponse{
-            case .success(let isSuccess):
-                if isSuccess.error == false {
-                }
-                else if isSuccess.error == true {
-                    return }
-            case .failure(let error):
-                print(error)
-                return
-            }
-        }
-        listEmptyLabel.removeFromSuperview()
-        self.messageTextField.text=""
+        navigationController?.setNavigationBarHidden(false, animated: true)
     }
     
+    
+    @IBAction func sendMessageButton(_ sender: UIButton) {
+        sendNMessage()
+    }
+    // MARK: - Navigation
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
         })
         return RequestService.userMessage.count
     }
-    
+
+
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
         if Int(RequestService.userMessangerId[indexPath.row]) == UserDefaults.standard.integer(forKey: "id"){
@@ -165,7 +143,6 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
 extension MessengerViewController{
     // MARK: - Get ALL Messeges Instantly
     @objc func getNewMessegeInstantly(){
-        let apiNewMessanger = "getNewMessages.php"
         let parameters: Parameters = [
             "FromId": UserDefaults.standard.integer(forKey: "id"),
             "ToId": friendId,
@@ -173,7 +150,7 @@ extension MessengerViewController{
             "Page": 0
         ]
         // MARK: - Reinitialize For Every Time We recovery The New Messeges
-        repository.getMessageBetweenTowStudents(url: apiNewMessanger, method: .post, parameters: parameters) { [self] newResult in
+        repository.getMessageBetweenTowStudents(url: apiMessanger, method: .post, parameters: parameters) { [self] newResult in
             switch newResult{
             case .success(var newGetMessage):
                 if newGetMessage.last?.messegeID == "0" { return }
@@ -196,7 +173,7 @@ extension MessengerViewController{
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: { [self] in
                         let  indexPathForTabelView = IndexPath(row: RequestService.userMessage.count-1, section: 0)
-                        if indexPathForTabelView.row > 10 {
+                        if indexPathForTabelView.row > 5 {
                             messangerTableView.scrollToRow(at: indexPathForTabelView, at: .top, animated: true)
                         }
                     })
@@ -292,8 +269,8 @@ extension MessengerViewController{
             listEmptyLabel.numberOfLines = 0
             listEmptyLabel.center = self.view.center
             listEmptyLabel.textAlignment = .center
-            listEmptyLabel.backgroundColor = UIColor.black
-            listEmptyLabel.textColor = UIColor.white
+            listEmptyLabel.backgroundColor = UIColor.white
+            listEmptyLabel.textColor = UIColor.black
             self.view.addSubview(listEmptyLabel)
         }
         else{
@@ -302,4 +279,83 @@ extension MessengerViewController{
     }
 }
 
+extension MessengerViewController {
+    func addSendButton() {
+        messageTextField.layer.cornerRadius = messageTextField.frame.height/2
+        messageTextField.layer.borderWidth = 2.0
+        messageTextField.layer.borderColor = setMssageTextFieldColor().cgColor
+        sendButton.layer.cornerRadius = sendButton.frame.height/2
+        sendButton.backgroundColor = setMssageTextFieldColor()
+        sendButton.clipsToBounds = true
+          }
+    
+    private func setMssageTextFieldColor()-> UIColor{
+        var color : UIColor = UIColor.clear
+        if (self.navigationController?.navigationBar.backgroundColor == UIColor.red) {
+            color = UIColor.red
+        }  else if(self.navigationController?.navigationBar.backgroundColor == UIColor.orange)
+             {  color = UIColor.orange
+        }else  if (self.navigationController?.navigationBar.backgroundColor == UIColor.brown) {
+            color = UIColor.brown
+        }else if (self.navigationController?.navigationBar.backgroundColor == UIColor.systemMint) {
+            color = UIColor.systemMint
+        }
+            return color
+    }
+    
+    private func createFloatButton(){
+        let floatButton = RoundButton()
+        let image = UIImage(named: "send")
+        floatButton.setBackgroundImage(image, for:  .normal)
+        floatButton.backgroundColor = setMssageTextFieldColor()
+        floatButton.contentMode = .scaleAspectFill
+        floatButton.clipsToBounds = true
+        floatButton.addTarget(self, action: #selector(sendNMessage), for: [.touchUpInside])
+        stackMessageTextField.addSubview(floatButton)
+        floatButton.translatesAutoresizingMaskIntoConstraints = false
+        floatButton.leftAnchor.constraint(equalTo: self.messageTextField.rightAnchor, constant: 5).isActive = true
+        floatButton.centerYAnchor.constraint(equalTo: self.messageTextField.centerYAnchor).isActive = true
+        floatButton.widthAnchor.constraint(equalToConstant: 45).isActive = true
+        floatButton.heightAnchor.constraint(equalToConstant: 45).isActive = true
+    }
+    @objc func sendNMessage(){
+        if messageTextField.text.isEmpty { return }
+        let userId = friendId
+        let FromId = Int(UserDefaults.standard.string(forKey: "id")!)
+        let Text = messageTextField.text!
+
+        let parameters: Parameters = [
+            "FromId":FromId as Any,
+            "ToId": userId,
+            "Text": Text as Any
+        ]
+        let api = "addMessage.php"
+
+        repository.sendCurrentMessage(url: api, method: .post, parameters: parameters) { dataResponse in
+            switch dataResponse{
+            case .success(let isSuccess):
+                if isSuccess.error == false {
+                }
+                else if isSuccess.error == true {
+                    return }
+            case .failure(let error):
+                print(error)
+                return
+            }
+        }
+        listEmptyLabel.removeFromSuperview()
+        self.messageTextField.text=""
+    }
+}
+
+extension MessengerViewController{
+    
+    func extraitTime(_ time : String)->(String, String){
+    let date = time.components(separatedBy:  " ")[0]
+     let time = time.components(separatedBy:  " ")[1]
+   return (date ,time)
+    }
+    
+
+}
 

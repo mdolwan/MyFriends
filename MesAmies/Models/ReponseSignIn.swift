@@ -11,4 +11,5 @@ struct ReponseSignIn: Codable {
     let userid: String
     let message: String
     let username: String
+    let noschool: String
 }

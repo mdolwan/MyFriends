@@ -20,7 +20,7 @@ class SelectSchoolTests: XCTestCase {
         let session = FakeMesAmiesSession(fakeResponse: FakeResponse(response: nil, data: nil))
         let requestService = RequestService(session: session)
         let expectation = XCTestExpectation(description: "Wait for queue change.")
-        requestService.schoolSelect(url: url, method: .post, parameters: parameters) { response in
+        requestService.getAllCity(url: url, method: .post, parameters: parameters) { response in
             guard case .failure(let error) = response else {
                 XCTFail("Test getData method with no data failed.")
                 return
@@ -35,7 +35,7 @@ class SelectSchoolTests: XCTestCase {
         let session = FakeMesAmiesSession(fakeResponse: FakeResponse(response: FakeResponseData.responseKO, data: FakeResponseData.correctData))
         let requestService = RequestService(session: session)
         let expectation = XCTestExpectation(description: "Wait for queue change.")
-        requestService.schoolSelect(url: url, method: .post, parameters: parameters){ result in
+        requestService.getAllCity(url: url, method: .post, parameters: parameters){ result in
             guard case .failure(let error) = result else {
                 XCTFail("Test getData method with incorrect response failed.")
                 return
@@ -51,7 +51,7 @@ class SelectSchoolTests: XCTestCase {
         let session = FakeMesAmiesSession(fakeResponse: FakeResponse(response: FakeResponseData.responseOK, data: FakeResponseData.incorrectData))
         let requestService = RequestService(session: session)
         let expectation = XCTestExpectation(description: "Wait for queue change.")
-        requestService.schoolSelect(url: url, method: .post, parameters: parameters) { result in
+        requestService.getAllCity(url: url, method: .post, parameters: parameters) { result in
             guard case .failure(let error) = result else {
                 XCTFail("Test getData method with undecodable data failed.")
                 return
@@ -67,7 +67,7 @@ class SelectSchoolTests: XCTestCase {
             let session = FakeMesAmiesSession(fakeResponse: FakeResponse(response: FakeResponseData.responseOK, data: FakeResponseData.SelectSchoolcorrectData))
             let requestService = RequestService(session: session)
             let expectation = XCTestExpectation(description: "Wait for queue change.")
-            requestService.schoolSelect(url: url, method: .post, parameters: parameters) { dataResponse in
+            requestService.getAllCity(url: url, method: .post, parameters: parameters) { dataResponse in
 
                 guard case .success(let data) = dataResponse else {
                     XCTFail("Test getData method with correct data failed.")

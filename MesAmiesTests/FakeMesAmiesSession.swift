@@ -51,7 +51,7 @@ final class FakeMesAmiesSession: AlamofireSession {
         let dataResponse = AFDataResponse<NewSchool>( request: nil, response: fakeResponse.response, data: fakeResponse.data, metrics: nil, serializationDuration: 0, result: .success(newRecord))
         callback(dataResponse)
     }
-    func requestSchool(url: URL, method: HTTPMethod, parameters: Parameters, callback: @escaping (AFDataResponse<SchoolElement>) -> Void) {
+    func requestCity(url: URL, method: HTTPMethod, parameters: Parameters, callback: @escaping (AFDataResponse<SchoolElement>) -> Void) {
         let dataResponse = AFDataResponse<SchoolElement>( request: nil, response: fakeResponse.response, data: fakeResponse.data, metrics: nil, serializationDuration: 0, result: .success(school))
         callback(dataResponse)
     }

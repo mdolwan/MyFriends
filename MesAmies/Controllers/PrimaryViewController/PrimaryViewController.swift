@@ -8,94 +8,95 @@
 import UIKit
 import Alamofire
 
+
 class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     var repository : RequestService = RequestService()
     let listEmptyLabel = UILabel()
     var page : Int = 0
-    let parameters: Parameters = [
-        "userId": UserDefaults.standard.integer(forKey: "id"),
-        "level": "Primary",
-        "page": 0
-    ]
+    var level = String()
+    var studentSearched : String = ""
+    var userId = UserDefaults.standard.integer(forKey: "id")
+    var url : URL?
     let api = "getstudents.php"
+    var image = UIImage()
+    var finalIdArray = [Int]()
+    var finalIdNameArray = [String]()
+    var finalInfoArray = [String]()
+   
+    @IBOutlet weak var floatButton: UIButton!
     @IBOutlet weak var primaryTableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.navigationItem.title = "Primary"
-        RequestService.gettenStudentId.removeAll()
-        RequestService.gettenStudent.removeAll()
+        self.navigationItem.title = level
+        UINavigationBar.appearance().backgroundColor = setColor(level) 
+        UIBarButtonItem.appearance().tintColor = UIColor.black
+        addButtonToNavigation(compte: true, refresh: true, favorite: true)
+        createFloatButton()
         // MARK: - Get All Students
-        repository.getStudent(url: api, method: .post, parameters: parameters) { result in
-            switch result{
-            case .success(let getStudent):
-                DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
-                    for i in 0...getStudent.count-1{
-                        if Int(getStudent[i].userid) != -1 {
-                            RequestService.gettenStudent.append(getStudent[i].username)
-                            RequestService.gettenStudentId.append(Int(getStudent[i].userid)!)
-                        } else{
-                            self.createLabel()
-                            return
-                        }                    }
-                    DispatchQueue.main.async { [self] in
-                        primaryTableView.reloadData()
-                    }
-                })
-            case .failure(let error):
-                self.createLabel()
-                print(error)
-            }
-        }
+        essentialSearch(pagining: false)
         primaryTableView.dataSource = self
         primaryTableView.delegate = self
+    }
+    
+    @objc func playTapped(){
+        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "DetailsVC") as! DetailsUserViewController
+        goTodetails.friendId = UserDefaults.standard.integer(forKey: "id")
+        self.navigationController?.pushViewController(goTodetails, animated: true)
     }
     @IBAction func goBack(_ sender: UIBarButtonItem) {
         self.dismiss(animated: true, completion: nil)
     }
     // MARK: - Navigation
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
-        })
-        return RequestService.gettenStudentId.count
+        return finalIdArray.count
     }
+    
     func numberOfSections(in tableView: UITableView) -> Int {
         return 1
     }
-    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 50
-    }
+    
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "cellOfPrimaryStudent", for: indexPath) as? PrimaryStudentTableViewCell else {
             return UITableViewCell()
         }
-        let studentName = RequestService.gettenStudent[indexPath.row]
-        let studentid =  RequestService.gettenStudentId[indexPath.row]
-        cell.configure(with: studentName, and: studentid)
+        let studentName = finalIdNameArray[indexPath.row]
+        let studentid =  finalIdArray[indexPath.row]
+        let allSchoolsOfStudent = finalInfoArray[indexPath.row]
+        cell.configure(with: studentName, and: studentid, schools: allSchoolsOfStudent )
         cell.textLabel?.backgroundColor = .black
         cell.textLabel?.textColor = .white
+        cell.selectionStyle = .none
+        self.createLabel()
         return cell
     }
-    
+
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        return 150
+    }
+
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        let goToMessenger = storyboard?.instantiateViewController(withIdentifier: "MessengerVC") as! MessengerViewController
-        goToMessenger.friendName = RequestService.gettenStudent[indexPath.row]
-        goToMessenger.friendId = RequestService.gettenStudentId[indexPath.row]
-        self.navigationController?.pushViewController(goToMessenger, animated: true)
+        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "DetailsVC") as! DetailsUserViewController
+          goTodetails.friendName = finalIdNameArray[indexPath.row]
+          goTodetails.friendId = finalIdArray[indexPath.row]
+        self.navigationController?.pushViewController(goTodetails, animated: true)
     }
 }
 
 extension PrimaryViewController{
     // MARK: - To indicate that there are no friends
     func createLabel(){
-        if RequestService.gettenStudentId.count == 0 {
+            if finalIdArray.count == 0
+        {
+            removeAllArray()
+            primaryTableView.reloadData()
             listEmptyLabel.frame = CGRect(x: 0, y: 0, width: view.frame.size.width, height: 100)
             listEmptyLabel.text = "There are no Student in your School.\("\n") Add Your School, Please...."
             listEmptyLabel.numberOfLines = 0
             listEmptyLabel.center = self.view.center
             listEmptyLabel.textAlignment = .center
-            listEmptyLabel.backgroundColor = UIColor.black
-            listEmptyLabel.textColor = UIColor.white
+            listEmptyLabel.backgroundColor = UIColor.white
+            listEmptyLabel.textColor = UIColor.black
             self.view.addSubview(listEmptyLabel)
         }
         else{
@@ -117,48 +118,164 @@ extension PrimaryViewController{
     
     // MARK: - Function for Traite The Pagination
     func scrollViewDidScroll(_ scrollView: UIScrollView) {
-        
+        if repository.isPagination { return }
         let position = scrollView.contentOffset.y
         if primaryTableView.contentSize.height == 0 { return }
-        if position > (primaryTableView.contentSize.height - scrollView.frame.size.height)
+        if position > (primaryTableView.contentSize.height - scrollView.frame.size.height) - 100
         {
-            
             self.primaryTableView.tableFooterView = createSpinnerFooter()
-            let newParameters: Parameters = [
-                "userId": UserDefaults.standard.integer(forKey: "id"),
-                "level": "Primary",
-                "page": page + 1
-            ]
-            // MARK: - Get All Students
-            repository.getStudent(url: api, method: .post, parameters: newParameters) { result in
-                switch result{
-                case .success(let getStudent):
-                    DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
-                        for i in 0...getStudent.count-1{
-                            if Int(getStudent[i].userid) != -1 {
-                                RequestService.gettenStudent.append(getStudent[i].username)
-                                RequestService.gettenStudentId.append(Int(getStudent[i].userid)!)
-                            } else{
-                                self.createLabel()
-                                return
-                            }
-                        }
-                        DispatchQueue.main.async { [self] in
-                            primaryTableView.reloadData()
-                        }
-                    })
-                case .failure(let error):
-                    print(error)
-                }
-            }
+            page += 1
+            //repository.isPagination = false
+            essentialSearch(pagining: true)
         }else{
             return
         }
     }
     
-    func tableView(_ tableView: UITableView, willDisplay cell: UITableViewCell, forRowAt indexPath: IndexPath) {
-        cell.layer.transform = CATransform3DMakeScale(0.1, 0.1, 1)
-        UIView.animate(withDuration: 0.35, animations: {
-            cell.layer.transform = CATransform3DMakeScale(1, 1, 1)})
+    private func setColor(_ level : String)-> UIColor{
+        var color = UIColor.clear
+        if level == "إبتدائي" {
+            color = UIColor.red
+        }else if level == "إعدادي" {
+            color = UIColor.orange
+        }else if level == "ثانوي"{
+            color = UIColor.systemMint
+        }
+        return color
+    }
+}
+
+// MARK: - Function for produce an array for initialate tableview
+extension PrimaryViewController{
+    
+    func setGetData(_ userId : Int,_ userName: String ,_ schoolName: String, _ year: Int){
+            let Nyear: String = String(year)
+            if !finalIdArray.contains(userId){
+                finalIdArray.append(userId)
+                let index = finalIdArray.firstIndex(of: userId)
+                finalIdNameArray.insert(userName, at: index!)
+                finalInfoArray.append("-\(schoolName),\(Nyear) \n")
+            }else{
+                let index = finalIdArray.firstIndex(of: userId)
+                let text = finalInfoArray[index!]
+                finalInfoArray[index!] = "\(text)-\(schoolName),\(Nyear) \n"
+            }
+        }
+}
+
+extension PrimaryViewController{
+    func addButtonToNavigation(compte:Bool, refresh: Bool, favorite: Bool ){
+        var navigatorbarButton :[UIBarButtonItem] = [UIBarButtonItem]()
+        if compte{
+            let button = UIButton()
+            button.frame = CGRectMake(0, 0, 40, 40)
+            let image = UIImage(named: "myCompte")
+            UIGraphicsBeginImageContextWithOptions(button.frame.size, false, image!.scale)
+            let rect  = CGRectMake(0, 0, button.frame.size.width, button.frame.size.height)
+            UIBezierPath(roundedRect: rect, cornerRadius: rect.width/2).addClip()
+            image!.draw(in: rect)
+            let newImage = UIGraphicsGetImageFromCurrentImageContext()
+            UIGraphicsEndImageContext()
+            let color = UIColor(patternImage: newImage!)
+            button.backgroundColor = color
+            button.layer.cornerRadius = 0.5 * button.bounds.size.width
+            button.addTarget(self, action: #selector(playTapped), for: [.touchUpInside])
+            let barButton = UIBarButtonItem()
+            barButton.customView = button
+            navigatorbarButton.append(barButton)
+        }
+        if refresh{
+            let refreshImage = UIImage(named: "refresh")!
+            let refreshButton = UIBarButtonItem(image: refreshImage,  style: .plain, target: self, action: #selector(getStudentObjt))
+            navigatorbarButton.append(refreshButton)
+        }
+        if favorite{
+            let favoriteImage = UIImage(named: "favorite")!
+            let favoriteButton = UIBarButtonItem(image: favoriteImage,  style: .plain, target: self, action: #selector(goToFavorite))
+            navigatorbarButton.append(favoriteButton)
+        }
+        //
+        navigationItem.rightBarButtonItems = navigatorbarButton
+    }
+    @objc func getStudentObjt(){
+        studentSearched = ""
+        removeAllArray()
+        page = 0
+        essentialSearch(pagining: false)
+    }
+    @objc func goToFavorite(){
+        let goToFavoriteVC = storyboard?.instantiateViewController(withIdentifier: "FavoriteVC") as! FavoriteViewController
+        self.navigationController?.pushViewController(goToFavoriteVC, animated: true)
+    }
+ 
+}
+
+extension PrimaryViewController{
+    private func createFloatButton(){
+        let floatButton = UIButton()
+        floatButton.frame = CGRect(x: self.view.frame.width - 80, y: self.view.frame.height - 80, width: 60, height: 60)
+        let image = UIImage(named: "search")
+        floatButton.setBackgroundImage(image, for:  .normal)
+        floatButton.contentMode = .scaleAspectFit
+        floatButton.clipsToBounds = true
+        floatButton.layer.cornerRadius = 0.5 * floatButton.bounds.size.width
+        floatButton.addTarget(self, action: #selector(searchStudet), for: [.touchUpInside])
+        floatButton.backgroundColor = setColor(level)
+        view.addSubview(floatButton)
+    }
+    @objc func searchStudet(){
+        var textField = UITextField()
+             let alert = UIAlertController(title: "Search", message: "", preferredStyle: .alert)
+             alert.addTextField { alertTextField in
+                 alertTextField.placeholder = "name"
+                 textField = alertTextField
+             }
+        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+             let action = UIAlertAction(title: "OK", style: .default) { action in
+                 self.studentSearched = textField.text!
+                 self.self.removeAllArray()
+                 self.essentialSearch(pagining: false)
+             }
+             alert.addAction(cancelAction)
+             alert.addAction(action)
+             present(alert, animated: true, completion: nil)
+    }
+    private func removeAllArray(){
+        finalIdArray.removeAll()
+        finalIdNameArray.removeAll()
+        finalInfoArray.removeAll()
+    }
+}
+
+extension PrimaryViewController{
+    
+    private func essentialSearch(pagining: Bool){
+        let parameters: Parameters = [
+            "userId": UserDefaults.standard.integer(forKey: "id"),
+            "level": level,
+            "username": self.studentSearched,
+            "page": page
+        ]
+        repository.getStudent(pagining: pagining, url: api, method: .post, parameters: parameters) { result in
+            switch result{
+            case .success(let getStudent):
+                DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
+                    self.createLabel()
+                    for i in 0...getStudent.count-1{
+                        if Int(getStudent[i].userid) != -1 {
+                            self.setGetData(Int(getStudent[i].userid)!,getStudent[i].username ,getStudent[i].schoolname, Int(getStudent[i].year)!)
+                        } else{
+                            self.createLabel()
+                            return
+                        }                    }
+                    DispatchQueue.main.async { [self] in
+                        primaryTableView.reloadData()
+                    }
+                })
+            case .failure(let error):
+                self.createLabel()
+                print(error)
+            }
+        }
     }
 }

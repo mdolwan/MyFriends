@@ -9,7 +9,8 @@ import Foundation
 
 // MARK: - Student
 struct Student: Codable {
-    let username,level, userid, schoolname: String
+    let username,level, userid, schoolname, year: String
+  
 }
 
 typealias Students = [Student]

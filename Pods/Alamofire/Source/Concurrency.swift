@@ -114,13 +114,28 @@ extension Request {
 @available(macOS 10.15, iOS 13, tvOS 13, watchOS 6, *)
 public struct DataTask<Value> {
     /// `DataResponse` produced by the `DataRequest` and its response handler.
+//    public var response: DataResponse<Value, AFError> {
+//        get async {
+//            if shouldAutomaticallyCancel {
+//                return await withTaskCancellationHandler {
+//                    self.cancel()
+//                } operation: {
+//                    await task.value
+//                }
+//            } else {
+//                return await task.value
+//            }
+//        }
+//    }
+
+    //
     public var response: DataResponse<Value, AFError> {
         get async {
             if shouldAutomaticallyCancel {
                 return await withTaskCancellationHandler {
-                    self.cancel()
-                } operation: {
                     await task.value
+                } onCancel: {
+                    self.cancel()
                 }
             } else {
                 return await task.value
@@ -128,6 +143,7 @@ public struct DataTask<Value> {
         }
     }
 
+    //
     /// `Result` of any response serialization performed for the `response`.
     public var result: Result<Value, AFError> {
         get async { await response.result }
@@ -285,18 +301,31 @@ extension DataRequest {
     private func dataTask<Value>(automaticallyCancelling shouldAutomaticallyCancel: Bool,
                                  forResponse onResponse: @escaping (@escaping (DataResponse<Value, AFError>) -> Void) -> Void)
         -> DataTask<Value> {
-        let task = Task {
-            await withTaskCancellationHandler {
-                self.cancel()
-            } operation: {
-                await withCheckedContinuation { continuation in
-                    onResponse {
-                        continuation.resume(returning: $0)
+//        let task = Task {
+//            await withTaskCancellationHandler {
+//                self.cancel()
+//            } operation: {
+//                await withCheckedContinuation { continuation in
+//                    onResponse {
+//                        continuation.resume(returning: $0)
+//                    }
+//                }
+//            }
+//        }
+             //
+            let task = Task {
+                await withTaskCancellationHandler {
+                    
+                    await withCheckedContinuation { continuation in
+                        onResponse {
+                            continuation.resume(returning: $0)
+                        }
                     }
+                } onCancel: {
+                    self.cancel()
                 }
             }
-        }
-
+            //
         return DataTask<Value>(request: self, task: task, shouldAutomaticallyCancel: shouldAutomaticallyCancel)
     }
 }
@@ -311,9 +340,9 @@ public struct DownloadTask<Value> {
         get async {
             if shouldAutomaticallyCancel {
                 return await withTaskCancellationHandler {
-                    self.cancel()
-                } operation: {
                     await task.value
+                } onCancel: {
+                    self.cancel()
                 }
             } else {
                 return await task.value
@@ -496,13 +525,14 @@ extension DownloadRequest {
         -> DownloadTask<Value> {
         let task = Task {
             await withTaskCancellationHandler {
-                self.cancel()
-            } operation: {
+               
                 await withCheckedContinuation { continuation in
                     onResponse {
                         continuation.resume(returning: $0)
                     }
                 }
+            } onCancel: {
+                self.cancel()
             }
         }
 

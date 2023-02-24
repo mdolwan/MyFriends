@@ -8,9 +8,19 @@ import Foundation
 
 // MARK: - SchoolElement
 struct SchoolElement: Codable {
-    let id, name, city, code: String?
+    let id, school: String
 }
 
 typealias School = [SchoolElement]
+
+
+//import Foundation
+//
+//// MARK: - SchoolElement
+//struct SchoolElement: Codable {
+//    let id, name, city, code: String?
+//}
+//
+//typealias School = [SchoolElement]
 
 

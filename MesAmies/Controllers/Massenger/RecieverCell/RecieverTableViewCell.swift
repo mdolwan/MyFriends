@@ -16,15 +16,18 @@ class RecieverTableViewCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        textView.backgroundColor = .cyan
-        textView.layer.cornerRadius = 5
-        textView.translatesAutoresizingMaskIntoConstraints = false
-        
+//        textView.backgroundColor = .cyan
+//        textView.layer.cornerRadius = 5
+//        textView.translatesAutoresizingMaskIntoConstraints = false
+//
+
+
         recieverMessageLabel.numberOfLines = 0
         recieverMessageLabel.textColor = .black
+        recieverMessageLabel.layer.cornerRadius = 10
         recieverMessageLabel.translatesAutoresizingMaskIntoConstraints = false
     }
-    
+
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
         

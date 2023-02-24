@@ -10,8 +10,7 @@ import UIKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
-
-
+    var vc = MenuViewConroller()
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
@@ -33,6 +32,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 // using the storyboard identifier we set earlier
                 let loginNavController = storyboard.instantiateViewController(identifier: "LoginNavigationController")
                 window?.rootViewController = loginNavController
+                
+                //self.window?.rootViewController = navigationVC
+                self.window?.makeKeyAndVisible()
             }
     }
     // Function Added
@@ -40,10 +42,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let window = self.window else {
             return
         }
-        
+        // self.window?.rootViewController = MenuViewController self.window?.makeKeyAndVisible()
         // change the root view controller to your specific view controller
         window.rootViewController = vc
-        
         // add animation
             UIView.transition(with: window,
                               duration: 0.5,

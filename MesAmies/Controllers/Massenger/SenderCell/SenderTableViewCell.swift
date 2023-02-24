@@ -17,9 +17,9 @@ class SenderTableViewCell: UITableViewCell {
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
-        textView.backgroundColor = .yellow
-        textView.layer.cornerRadius = 5
-        textView.translatesAutoresizingMaskIntoConstraints = false
+//        textView.backgroundColor = .yellow
+//        textView.layer.cornerRadius = 5
+//        textView.translatesAutoresizingMaskIntoConstraints = false
         
         sendermessageLabel.numberOfLines = 0
         sendermessageLabel.textColor = .black
