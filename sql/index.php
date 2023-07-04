@@ -17,8 +17,9 @@ include_once ('Connection.php');
       $row_array['city'] = utf8_encode(htmlentities($row['city'], ENT_QUOTES, "UTF-8"));
       array_push($json_array, $row_array);
   }
-} else {
-  echo "0 results";
+}
+else  {
+    echo "0 results";
 }
 echo json_encode($json_array, JSON_HEX_APOS|JSON_HEX_QUOT);
    return
