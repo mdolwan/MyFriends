@@ -12,7 +12,7 @@ import Alamofire
 class MenuViewConroller: UIViewController {
     var repository : RequestService = RequestService()
     @IBOutlet weak var backGround: UIImageView!
-    let userId : String = UserDefaults.standard.string(forKey: "id")!
+   // let userId : String = UserDefaults.standard.string(forKey: "id")!
     let monitor = NWPathMonitor(requiredInterfaceType: .wifi)
     let queue = DispatchQueue(label: "InternetConnectionMonitor")
     let myView = UIView(frame: CGRect(x: 50, y: 50, width: UIScreen.main.bounds.size.width - 100, height: UIScreen.main.bounds.size.height - 100))
