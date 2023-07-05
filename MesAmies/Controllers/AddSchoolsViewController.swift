@@ -143,7 +143,7 @@ class AddSchoolsViewController: UIViewController, UIPickerViewDelegate, UIPicker
             let newParameters : Parameters = [
                 "street": self.streetId as Any,
                 "level" : levelSchoolTextField.text!,
-                "userid": self.userId
+                //"userid": self.userId
             ]
             api = "getSchools.php"
             RequestService.gettenSchool.removeAll()
