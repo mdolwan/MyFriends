@@ -46,16 +46,16 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "911EB4F9-422F-4863-9ECB-0D35DDF9912E"
+            uuid = "168E6B45-D0F2-4A30-A62D-0D87E4960C4E"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "MesAmies/Repository/RequestService.swift"
+            filePath = "MesAmies/Controllers/AddSchoolsViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "81"
-            endingLineNumber = "81"
-            landmarkName = "getAllStreets(url:method:parameters:callback:)"
+            startingLineNumber = "122"
+            endingLineNumber = "122"
+            landmarkName = "closePicker()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

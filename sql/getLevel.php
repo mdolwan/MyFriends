@@ -2,11 +2,11 @@
 header('Content-Type: text/html; charset=iso-8859-1');
 include_once ('Connection.php');
  
-$userId = $_POST['userId'];
+$street = $_POST['street'];
 
-//$userId = 1;
+//$street = 1;
 $json_array = array();
-$sql = "SELECT  level from recordedSchools where userId = '$userId'";
+$sql = "SELECT  distinct level from schools where street_id = '$street'";
 $result = $conn->query($sql);
  if ($result->num_rows > 0) {
    

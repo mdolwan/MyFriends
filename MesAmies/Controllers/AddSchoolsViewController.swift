@@ -122,7 +122,7 @@ class AddSchoolsViewController: UIViewController, UIPickerViewDelegate, UIPicker
             self.streetId = RequestService.gettenStreetId[currentIndex]
             let levelParameters : Parameters = [
                 "street" : String(RequestService.gettenStreetId[currentIndex]  ),
-                "userid": self.userId
+               // "userid": self.userId
             ]
             api = "getLevel.php"
             level.removeAll()
