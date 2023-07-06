@@ -2,10 +2,10 @@
 
 include_once ('Connection.php');
 
-//$street = $_POST['street'];
-//$level = $_POST['level'];
-$street = 1;
-$level = 'إعدادي';
+$street = $_POST['street'];
+$level = $_POST['level'];
+//$street = 1;
+//$level = 'إعدادي';
 
       $sql = "SELECT id, school FROM schools where street = '$street' AND level = '$level'";
        $result = $conn->query($sql);

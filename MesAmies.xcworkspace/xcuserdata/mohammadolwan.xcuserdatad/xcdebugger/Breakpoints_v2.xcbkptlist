@@ -43,5 +43,53 @@
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "5D6CEAAA-B447-4657-A5A5-AA5D138F4B54"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "MesAmies/Repository/RequestService.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "142"
+            endingLineNumber = "142"
+            landmarkName = "getNoOfSchool(url:method:parameters:callback:)"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "5D6CEAAA-B447-4657-A5A5-AA5D138F4B54 - d398af3c97dbd52c"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Alamofire.DataResponse&lt;MesAmies.StreetElement, Alamofire.AFError&gt;) -&gt; () in MesAmies.RequestService.getNoOfSchool(url: Swift.String, method: Alamofire.HTTPMethod, parameters: Swift.Dictionary&lt;Swift.String, Any&gt;, callback: (Swift.Result&lt;Swift.Array&lt;MesAmies.NoSchoolElement&gt;, MesAmies.RequestError&gt;) -&gt; ()) -&gt; ()"
+                  moduleName = "MesAmies"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/mohammadolwan/Desktop/MyFriends/MesAmies/Repository/RequestService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "143"
+                  endingLineNumber = "143"
+                  offsetFromSymbolStart = "394">
+               </Location>
+               <Location
+                  uuid = "5D6CEAAA-B447-4657-A5A5-AA5D138F4B54 - a49f8d08baf8d921"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "closure #1 (Alamofire.DataResponse&lt;MesAmies.StreetElement, Alamofire.AFError&gt;) -&gt; () in MesAmies.RequestService.getNoOfSchool(url: Swift.String, method: Alamofire.HTTPMethod, parameters: Swift.Dictionary&lt;Swift.String, Any&gt;, callback: (Swift.Result&lt;MesAmies.NoSchool, MesAmies.RequestError&gt;) -&gt; ()) -&gt; ()"
+                  moduleName = "MesAmies"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/mohammadolwan/Desktop/MyFriends/MesAmies/Repository/RequestService.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "143"
+                  endingLineNumber = "143"
+                  offsetFromSymbolStart = "452">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
    </Breakpoints>
 </Bucket>

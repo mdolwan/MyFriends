@@ -8,10 +8,10 @@
 import Foundation
 
 // MARK: - NoSchoolElement
-struct NoSchoolElement: Codable {
+struct NoSchool: Codable {
     let noschool: String
-   // let userid: String
+    let userid: String
 }
-typealias NoSchool = [NoSchoolElement]
+//typealias NoSchool = [NoSchoolElement]
 
 

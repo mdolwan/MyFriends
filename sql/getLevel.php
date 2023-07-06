@@ -6,7 +6,7 @@ $street = $_POST['street'];
 
 //$street = 1;
 $json_array = array();
-$sql = "SELECT  distinct level from schools where street_id = '$street'";
+$sql = "SELECT  distinct level from schools where street = '$street'";
 $result = $conn->query($sql);
  if ($result->num_rows > 0) {
    
