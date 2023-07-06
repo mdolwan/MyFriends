@@ -41,7 +41,7 @@ class MenuViewConroller: UIViewController {
 //                    }
 //                }
 //        monitor.start(queue: queue)
-        print(UserDefaults.standard.integer(forKey: "NoSchool"), "NoSchoolMenu")
+ //       print(UserDefaults.standard.integer(forKey: "NoSchool"), "NoSchoolMenu")
     }
     
   

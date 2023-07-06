@@ -5,17 +5,19 @@ include_once ('Connection.php');
 $userId = $_POST['userId'];
 $level = $_POST['level'];
 $page = $_POST['page'];
-
+$username = $_POST['username'];
 /*
 
 $userId = 1;
-$level = 'Primary';
-$page = 0;*/
+$level = 'إبتدائي';
+$page = 0;
+ $username = 'lea';
+ */
  
 
 
 
-$sql = "SELECT recordedSchools.userId as ruserid, recordedSchools.schoolId, recordedSchools.level AS rlevel,  user.username AS uname,  school.name AS sname
+$sql = "SELECT recordedSchools.userid as ruserid, recordedSchools.schoolid, recordedSchools.level AS rlevel,  user.username AS uname,  school.name AS sname
 FROM ((recordedSchools 
 INNER JOIN user ON recordedSchools.userId = user.userid) 
 INNER JOIN school ON recordedSchools.schoolId = school.id)

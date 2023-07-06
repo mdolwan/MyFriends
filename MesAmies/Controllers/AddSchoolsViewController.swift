@@ -269,14 +269,11 @@ class AddSchoolsViewController: UIViewController, UIPickerViewDelegate, UIPicker
                         self.isUpdated = true
                         print(isSuccess.message)
                         let Updateparameters : Parameters = [ "userId" : self.userId as Any ]
-                       // let api1 = "updateschool.php"
-                        let api1 = "addSchool.php"
-                        self.repository.getNoOfSchool(url: api1, method: .post, parameters: Updateparameters) { dataResponse in
+                        self.repository.getNoOfSchool(url: api, method: .post, parameters: Updateparameters) { dataResponse in
                             switch dataResponse{
                                case .success(let Updated):
                                 let lastNoOfSchool = Updated.noschool
                                 UserDefaults.standard.set(lastNoOfSchool, forKey: "NoSchool")
-                                print(lastNoOfSchool as Any)
                                 case .failure(let error):
                                     print(error)
                                     return
