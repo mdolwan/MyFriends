@@ -19,14 +19,17 @@ class FavoriteViewController: UIViewController, UITableViewDelegate, UITableView
         self.navigationItem.title = "Favorite"
         UINavigationBar.appearance().backgroundColor = UIColor.brown
         UIBarButtonItem.appearance().tintColor = UIColor.black
-        RequestService.idArray.removeAll()
-        RequestService.nameArray.removeAll()
-        getFavoriteFriend(action: "all")
         favoriteTableView.delegate = self
         favoriteTableView.dataSource = self
         favoriteTableView.register(UINib(nibName: "FavoriteTableViewCell", bundle: nil), forCellReuseIdentifier: "CellFavorite")
     }
-    
+    override func viewWillAppear(_ animated: Bool) {
+           super.viewWillAppear(animated)
+        RequestService.idArray.removeAll()
+        RequestService.nameArray.removeAll()
+        getFavoriteFriend(action: "all")
+
+        }
     @IBAction func goBack(_ sender: Any) {
         self.dismiss(animated: true, completion: nil)
     }
