@@ -9,11 +9,9 @@
 import Foundation
 
 // MARK: - Favorite
-struct Favorite: Codable {
+struct FavoriteElement: Codable {
     let result: String
     
-//    enum CodingKeys: String, CodingKey {
-//            case result = "additive_tags"
-//        }
-}
 
+}
+typealias Favorite = [FavoriteElement]

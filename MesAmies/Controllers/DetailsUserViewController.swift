@@ -139,7 +139,7 @@ extension DetailsUserViewController{
         repository.getTheFavorite(url: api, method: .post, parameters: parameters, callback: { response in
             switch response{
             case .success(let getStatus):
-                let status = getStatus.result
+                let status = getStatus.first?.result
                 self.status = status
                 if ((status == "added") || (status == "yes")){
                     self.friendButton.setTitle("Delete Friend", for: .normal)

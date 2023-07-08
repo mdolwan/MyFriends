@@ -21,7 +21,7 @@ protocol AlamofireSession {
     func requestLevel(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<LevelElement>) -> Void)
     func requestSchool(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<SchoolElement>) -> Void)
     func requestUpdate(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<NoSchool>) -> Void)
-    func requestFavorite(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<Favorite>) -> Void)
+    func requestFavorite(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<FavoriteElement>) -> Void)
     func requestFavoriteAll(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<Favorite>) -> Void)
     func uploadImage(multipartFromData: MultipartFormData, url: URL, method: HTTPMethod, callback: @escaping(AFDataResponse<UploadPhotoElement>)->Void)
     

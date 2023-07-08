@@ -6,12 +6,13 @@ $hisId = $_POST['hisId'];
 $wanted = $_POST['wanted'];
 
 //$myId = 2;
-//$hisId = 6;
-//$wanted = "delete";
+//$hisId = 4;
+//$wanted = "all";
 
 
 if ($wanted == "all") {
-    $sql = " select user.userid as uuserid, user.username as uusername, favorite.hisId from user, favorite where favorite.hisId = user.userid AND (favorite.myId in ($myId, $hisId) OR favorite.hisId in ($myId, $hisId))";
+    $sql = " select user.userid as uuserid, user.username as uusername, favorite.hisId from user, favorite
+             where favorite.hisId = user.userid AND favorite.myId = $myId ";
 
 
     $result = $conn->query($sql);
@@ -22,7 +23,7 @@ if ($wanted == "all") {
             $row_array['hisId'] =$row['uuserid'];
          // $hisId =
          // $username = $row['uusername'];
-            $row_array['username'] =$row['uusername'];
+            $row_array['Username'] =$row['uusername'];
             $row_array['result'] = "yes";
           //$getData = array("hisID" => $hisId, "username" => $username, "result" => $result);
           array_push($json_array, $row_array);
@@ -30,19 +31,18 @@ if ($wanted == "all") {
       } else {
           $hisId = -1;
           $username = 'no';
-          $result = "NO";
+          $result = "no";
           $getData = array("hisID" => $hisId, "username" => $username, "result" => $result);
           array_push($json_array, $getData);
        }
 }
  if ($wanted == "toKnow")
 {
-    $sql = " select myId, hisId from favorite where hisId = '$myId' or hisId = '$hisId'";
+    $sql = "select * from favorite where myId = $myId AND hisId = $hisId";
 
     $result = $conn->query($sql);
-
+    $json_array = array();
     if ($result->num_rows > 0) {
-        $json_array = array();
         $result = "yes";
         $getData = array("result" => $result);
         array_push($json_array, $getData);
@@ -50,7 +50,6 @@ if ($wanted == "all") {
           $result = "no";
           $getData = array("result" => $result);
           array_push($json_array, $getData);
-          echo "r";
        }
 }
  if ($wanted == "add"){
@@ -58,20 +57,19 @@ if ($wanted == "all") {
      $json_array = array();
 
     if ($conn->query($sql) === TRUE) {
-        $row_array['result'] = "yes";
+        $row_array['result'] = "added";
         array_push($json_array, $row_array);
     } else {
         $result = "no";
         $getData = array("result" => $result);
         array_push($json_array, $getData);
-        echo "noo";
     }
 }
  if ($wanted == "delete"){
-    $sql = " delete from favorite where hisId in ($myId, $hisId) AND myId in ($myId, $hisId)";
+    $sql = " delete from favorite where hisId = $hisId AND myId = $myId";
     if ($conn->query($sql) === TRUE) {
         $json_array = array();
-        $result = "ok";
+        $result = "deleted";
         $getData = array("result" => $result);
         array_push($json_array, $getData);
     } else {
