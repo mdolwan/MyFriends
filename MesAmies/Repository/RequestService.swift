@@ -308,11 +308,11 @@ final class RequestService {
                 callback(.failure(.invalidResponse))
                 return
             }
-            guard let dataDecoded = try? JSONDecoder().decode(UploadPhotoElement.self, from: data) else {
+            guard let dataDecoded = try? JSONDecoder().decode(UploadPhoto.self, from: data) else {
                 callback(.failure(.undecodableData))
                 return
             }
-            callback(.success(dataDecoded))
+            callback(.success(dataDecoded.first!))
         }
     }
   }

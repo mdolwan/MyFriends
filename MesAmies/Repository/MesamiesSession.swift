@@ -23,7 +23,7 @@ protocol AlamofireSession {
     func requestUpdate(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<NoSchool>) -> Void)
     func requestFavorite(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<FavoriteElement>) -> Void)
     func requestFavoriteAll(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<Favorite>) -> Void)
-    func uploadImage(multipartFromData: MultipartFormData, url: URL, method: HTTPMethod, callback: @escaping(AFDataResponse<UploadPhotoElement>)->Void)
+    func uploadImage(multipartFromData: MultipartFormData, url: URL, method: HTTPMethod, callback: @escaping(AFDataResponse<UploadPhoto>)->Void)
     
 }
 final class MesAmiesSession: AlamofireSession {
