@@ -98,7 +98,7 @@ extension DetailsUserViewController: UIImagePickerControllerDelegate, UINavigati
                 {
                 case .success(let value):
                     if value.status == "OK"{
-                        let simpleAlert = Alert.displayAlert(title: "Your Photo Updated", message: "")
+                        let simpleAlert = Alert.displayAlert(title: value.message, message: "")
                         self.present(simpleAlert, animated: true)}
                     else if value.status == "Error"{
                         let simpleAlertForError = Alert.displayAlert(title: value.message, message: "")
