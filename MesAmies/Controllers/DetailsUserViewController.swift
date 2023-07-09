@@ -36,7 +36,7 @@ class DetailsUserViewController: UIViewController {
         }
     
     @IBAction func addDeleteFriend(_ sender: UIButton) {
-        sender.titleLabel?.text == "Delete Friend" ? setFavorite("delete"):setFavorite("add")
+        sender.titleLabel?.text == "Del Friend" ? setFavorite("delete"):setFavorite("add")
     }
     @IBAction func uploadImage(_ sender: UIButton) {
         self.anyPhoto = sender.tag
@@ -142,7 +142,7 @@ extension DetailsUserViewController{
                 let status = getStatus.first?.result
                 self.status = status
                 if ((status == "added") || (status == "yes")){
-                    self.friendButton.setTitle("Delete Friend", for: .normal)
+                    self.friendButton.setTitle("Del Friend", for: .normal)
                     if (status == "added"){
                         self.fadeMessage(message: "Added as Friend")}
                 }
