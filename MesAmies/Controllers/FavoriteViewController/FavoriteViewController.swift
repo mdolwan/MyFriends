@@ -12,6 +12,7 @@ class FavoriteViewController: UIViewController, UITableViewDelegate, UITableView
     
     @IBOutlet weak var favoriteTableView : UITableView!
     var repository : RequestService = RequestService()
+    let listEmptyLabel = UILabel()
     var api = "favorite.php"
     var status = String()
     override func viewDidLoad() {
@@ -72,7 +73,7 @@ extension FavoriteViewController{
             case .success(let getStatus):
                 DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
                     let allFavorite = getStatus.count
-                    if getStatus.first?.hisID == "-1" {  }
+                    if getStatus.first?.hisID == "-1" { self.createLabel() }
                     else {
                         for i in 0...allFavorite-1 {
                             RequestService.nameArray.append(getStatus[i].username)
@@ -89,5 +90,28 @@ extension FavoriteViewController{
                 print(error)
             }
         })
+    }
+}
+
+extension FavoriteViewController {
+    // MARK: - To indicate that there are no friends
+    func createLabel(){
+       
+        if  (RequestService.idArray.count == 0 && RequestService.nameArray.count == 0)
+        {
+            //removeAllArray()
+            favoriteTableView.reloadData()
+            listEmptyLabel.frame = CGRect(x: 0, y: 0, width: view.frame.size.width, height: 100)
+            listEmptyLabel.text = "The Favorite is Empty.\("\n") Add Your Friends, Please...."
+            listEmptyLabel.numberOfLines = 0
+            listEmptyLabel.center = self.view.center
+            listEmptyLabel.textAlignment = .center
+            listEmptyLabel.backgroundColor = UIColor.white
+            listEmptyLabel.textColor = UIColor.black
+            self.view.addSubview(listEmptyLabel)
+        }
+        else{
+            listEmptyLabel.removeFromSuperview()
+        }
     }
 }
