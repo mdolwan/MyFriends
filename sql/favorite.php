@@ -8,32 +8,31 @@ $wanted = $_POST['wanted'];
 //$myId = 2;
 //$hisId = 4;
 //$wanted = "all";
-
+//
 
 if ($wanted == "all") {
-    $sql = " select user.userid as uuserid, user.username as uusername, favorite.hisId from user, favorite
-             where favorite.hisId = user.userid AND favorite.myId = $myId ";
-
-
+    $sql = "select user.userid as uuserid, user.username as uusername, favorite.hisId from user, favorite
+             where favorite.hisId = user.userid AND favorite.myId = $myId";
     $result = $conn->query($sql);
     $json_array = array();
     if ($result->num_rows > 0) {
 
         while($row = $result->fetch_assoc()) {
             $row_array['hisId'] =$row['uuserid'];
-         // $hisId =
-         // $username = $row['uusername'];
             $row_array['Username'] =$row['uusername'];
             $row_array['result'] = "yes";
-          //$getData = array("hisID" => $hisId, "username" => $username, "result" => $result);
           array_push($json_array, $row_array);
         }
       } else {
-          $hisId = -1;
-          $username = 'no';
-          $result = "no";
-          $getData = array("hisID" => $hisId, "username" => $username, "result" => $result);
-          array_push($json_array, $getData);
+          $row_array['hisId'] ="-1";
+          $row_array['Username'] ="no";
+          $row_array['result'] = "no";
+//          $hisId = "-1";
+//          $username = 'no';
+//          $result = "no";
+         // $getData = array("hisID" => $hisId, "username" => $username, "result" => $result);
+          array_push($json_array, $row_array);
+          //array_push($json_array, $getData);
        }
 }
  if ($wanted == "toKnow")

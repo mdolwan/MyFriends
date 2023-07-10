@@ -72,11 +72,14 @@ extension FavoriteViewController{
             case .success(let getStatus):
                 DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: {
                     let allFavorite = getStatus.count
-                    for i in 0...allFavorite-1 {
-                        RequestService.nameArray.append(getStatus[i].username)
-                        RequestService.idArray.append(getStatus[i].hisID)
-                        // print(getStatus[i].hisID, getStatus[i].username)
+                    if getStatus.first?.hisID == "-1" {  }
+                    else {
+                        for i in 0...allFavorite-1 {
+                            RequestService.nameArray.append(getStatus[i].username)
+                            RequestService.idArray.append(getStatus[i].hisID)
+                        }
                     }
+                    
                     DispatchQueue.main.async { [self] in
                         favoriteTableView.reloadData()
                     }
