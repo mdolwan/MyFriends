@@ -35,3 +35,4 @@ static func displayAlert(title: String, message: String?, cancelButton: Bool = f
     present(simpleAlert, animated: true)
     present(alertWithCompletionAndCancel, animated: true)
 */
+
