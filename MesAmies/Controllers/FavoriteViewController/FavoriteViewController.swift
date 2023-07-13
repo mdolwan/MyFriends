@@ -47,6 +47,7 @@ class FavoriteViewController: UIViewController, UITableViewDelegate, UITableView
         let username = RequestService.nameArray[indexPath.row]
         let id = RequestService.idArray[indexPath.row]
         cell.configure(for: username, and: Int(id)!)
+        cell.selectionStyle = .none
         return cell
         
     }
