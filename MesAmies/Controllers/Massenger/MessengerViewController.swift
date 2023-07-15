@@ -20,7 +20,7 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
     var lastTime = ""
     var page = 0
     var senderName = UserDefaults.standard.string(forKey: "pseudo")!
-    let apiMessanger = "getNewMessages.php"
+    let apiMessanger = "getAllMessages.php"
     private var lastContentOffset: CGFloat = 0
     @IBOutlet weak var stackMessageTextField: UIStackView!
     @IBOutlet weak var messangerTableView: UITableView!
@@ -147,19 +147,21 @@ extension MessengerViewController{
             "FromId": UserDefaults.standard.integer(forKey: "id"),
             "ToId": friendId,
             "Time": lastTime,
-            "Page": 0
+           // "Page": 0
         ]
+        let newMessage = "getLastMessages.php"
         // MARK: - Reinitialize For Every Time We recovery The New Messeges
-        repository.getMessageBetweenTowStudents(url: apiMessanger, method: .post, parameters: parameters) { [self] newResult in
+        repository.getMessageBetweenTowStudents(url: newMessage, method: .post, parameters: parameters) { [self] newResult in
             switch newResult{
             case .success(var newGetMessage):
-                if newGetMessage.last?.messegeID == "0" { return }
+                if newGetMessage.first?.time == "0" { return }
                 newGetMessage = newGetMessage.reversed()
                 DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: { [self] in
     
                     for i in 0...newGetMessage.count - 1 {
                             RequestService.chatId.append(Int(newGetMessage[i].messegeID)!)
                             RequestService.userMessangerId.append(newGetMessage[i].fromID)
+                            RequestService.userMessangerId.append(newGetMessage[i].toID)
                             RequestService.userMessage.append(newGetMessage[i].message)
                             RequestService.messageTime.append(newGetMessage[i].time)
                         }
@@ -335,6 +337,7 @@ extension MessengerViewController {
             switch dataResponse{
             case .success(let isSuccess):
                 if isSuccess.error == false {
+                    print("sucess")
                 }
                 else if isSuccess.error == true {
                     return }
