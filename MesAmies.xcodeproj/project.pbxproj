@@ -24,6 +24,7 @@
 		F67704CC28F2E13B00A0EDC0 /* uploadPhoto.json in Resources */ = {isa = PBXBuildFile; fileRef = F67704CB28F2E13B00A0EDC0 /* uploadPhoto.json */; };
 		F67778FF2829B09300AEAC5E /* MesamiesSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67778FE2829B09300AEAC5E /* MesamiesSession.swift */; };
 		F67779052829C4A100AEAC5E /* RequestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67779042829C4A100AEAC5E /* RequestService.swift */; };
+		F68387472A6409D600063018 /* PaddingLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68387462A6409D600063018 /* PaddingLabel.swift */; };
 		F6940016284E8F2E00712EBE /* FakeMesAmiesSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6940015284E8F2E00712EBE /* FakeMesAmiesSession.swift */; };
 		F694001A284E911100712EBE /* FakeResponseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6940019284E911100712EBE /* FakeResponseData.swift */; };
 		F694001C284E922B00712EBE /* MesAmies.json in Resources */ = {isa = PBXBuildFile; fileRef = F694001B284E922B00712EBE /* MesAmies.json */; };
@@ -118,6 +119,7 @@
 		F67704CB28F2E13B00A0EDC0 /* uploadPhoto.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = uploadPhoto.json; sourceTree = "<group>"; };
 		F67778FE2829B09300AEAC5E /* MesamiesSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MesamiesSession.swift; sourceTree = "<group>"; };
 		F67779042829C4A100AEAC5E /* RequestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestService.swift; sourceTree = "<group>"; };
+		F68387462A6409D600063018 /* PaddingLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaddingLabel.swift; sourceTree = "<group>"; };
 		F6940015284E8F2E00712EBE /* FakeMesAmiesSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeMesAmiesSession.swift; sourceTree = "<group>"; };
 		F6940019284E911100712EBE /* FakeResponseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeResponseData.swift; sourceTree = "<group>"; };
 		F694001B284E922B00712EBE /* MesAmies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MesAmies.json; sourceTree = "<group>"; };
@@ -251,6 +253,7 @@
 			children = (
 				F67778FE2829B09300AEAC5E /* MesamiesSession.swift */,
 				F67779042829C4A100AEAC5E /* RequestService.swift */,
+				F68387462A6409D600063018 /* PaddingLabel.swift */,
 			);
 			path = Repository;
 			sourceTree = "<group>";
@@ -809,6 +812,7 @@
 				F6667E44296DE4C500AD1FE5 /* Street.swift in Sources */,
 				F6C8DAB12849DF6100BC2AD2 /* SenderTableViewCell.swift in Sources */,
 				F6E5F5D5282AFC520089504D /* SignIn.swift in Sources */,
+				F68387472A6409D600063018 /* PaddingLabel.swift in Sources */,
 				F64C13A2296E29E800ADB550 /* City.swift in Sources */,
 				F6C62713291185DA00C78210 /* AddSchoolsViewController.swift in Sources */,
 			);
