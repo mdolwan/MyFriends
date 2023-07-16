@@ -6,14 +6,14 @@ $From = $_POST['FromId'];
 $To = $_POST['ToId'];
 $Text = $_POST['Text'];
 
-/*
-$From = 3;
-$To = 1;
-$Text = 82;
- */
+
+//$From = 5;
+//$To = 6;
+//$Text = "hiiii";
+ 
 
 
-$sql = "INSERT INTO chat (FromId, ToId, Date, Time, Text)  VALUES  ( $From, $To, curdate(), curtime(), '$Text')";
+$sql = "INSERT INTO chat (FromId, ToId, Time, Text)  VALUES  ( $From, $To,  curtime(), '$Text')";
 
 
 if (mysqli_query($conn, $sql)) {
@@ -25,6 +25,6 @@ if (mysqli_query($conn, $sql)) {
         $response['lastMessageId']= -1;
         $response['message']="Error:" .mysqli_error($conn);
     }
-echo json_encode($response);$conn->close();
-//$conn->close();
+echo json_encode($response);
+$conn->close();
 ?>

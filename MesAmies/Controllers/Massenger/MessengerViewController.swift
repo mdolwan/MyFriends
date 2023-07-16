@@ -11,6 +11,7 @@ import Alamofire
 class MessengerViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     var repository : RequestService = RequestService()
+    var timer : Timer?
     let listEmptyLabel = UILabel()
     var friendId = -1
     var friendName = ""
@@ -92,7 +93,7 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
             }
         }
         self.hideActivityIndicator()
-        Timer.scheduledTimer(timeInterval: 10, target: self, selector:  #selector(getNewMessegeInstantly), userInfo: nil, repeats: true)
+        timer = Timer.scheduledTimer(timeInterval: 5, target: self, selector:  #selector(getNewMessegeInstantly), userInfo: nil, repeats: true)
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -151,6 +152,7 @@ extension MessengerViewController{
         ]
         let newMessage = "getLastMessages.php"
         // MARK: - Reinitialize For Every Time We recovery The New Messeges
+       // timer?.invalidate()
         repository.getMessageBetweenTowStudents(url: newMessage, method: .post, parameters: parameters) { [self] newResult in
             switch newResult{
             case .success(var newGetMessage):
@@ -172,6 +174,7 @@ extension MessengerViewController{
                         firstTime = newGetMessage.first!.time
                         listEmptyLabel.removeFromSuperview()
                         messangerTableView.reloadData()
+                      //  timer?.fire()
                     }
                     DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(1), execute: { [self] in
                         let  indexPathForTabelView = IndexPath(row: RequestService.userMessage.count-1, section: 0)
@@ -337,7 +340,6 @@ extension MessengerViewController {
             switch dataResponse{
             case .success(let isSuccess):
                 if isSuccess.error == false {
-                    print("sucess")
                 }
                 else if isSuccess.error == true {
                     return }
