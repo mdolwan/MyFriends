@@ -107,6 +107,10 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
         navigationController?.setNavigationBarHidden(false, animated: true)
     }
     
+    @IBAction func BackToMessangeri(_ sender: Any) {
+        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "ListMessageVC") as! ListMessagesViewController
+        self.navigationController?.pushViewController(goTodetails, animated: true)
+    }
     
     @IBAction func sendMessageButton(_ sender: UIButton) {
         sendNMessage()

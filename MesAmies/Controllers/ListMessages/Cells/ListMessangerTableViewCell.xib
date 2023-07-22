@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="150" id="KGk-i7-Jjw" customClass="ListMessangerTableViewCell" customModule="MesAmies" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="128"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="128"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zs2-x1-YNp">
+                        <rect key="frame" x="100" y="123" width="283" height="0.0"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UTd-JX-ZFc">
+                        <rect key="frame" x="100" y="5" width="283" height="113"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="jgx-LU-RQx">
+                        <rect key="frame" x="10" y="24" width="80" height="80"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="80" id="maP-1b-TEA"/>
+                            <constraint firstAttribute="width" secondItem="jgx-LU-RQx" secondAttribute="height" multiplier="1:1" id="t5c-30-2tr"/>
+                        </constraints>
+                    </imageView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="zs2-x1-YNp" firstAttribute="top" secondItem="UTd-JX-ZFc" secondAttribute="bottom" constant="5" id="8QZ-9n-d7L"/>
+                    <constraint firstItem="zs2-x1-YNp" firstAttribute="leading" secondItem="jgx-LU-RQx" secondAttribute="trailing" constant="10" id="Mea-Dc-zla"/>
+                    <constraint firstAttribute="bottom" secondItem="zs2-x1-YNp" secondAttribute="bottom" constant="5" id="RID-9V-7Qc"/>
+                    <constraint firstItem="UTd-JX-ZFc" firstAttribute="leading" secondItem="jgx-LU-RQx" secondAttribute="trailing" constant="10" id="VJr-fa-8us"/>
+                    <constraint firstItem="jgx-LU-RQx" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="gAz-X9-USc"/>
+                    <constraint firstAttribute="trailing" secondItem="UTd-JX-ZFc" secondAttribute="trailing" constant="10" id="lSc-y6-fDY"/>
+                    <constraint firstAttribute="trailing" secondItem="zs2-x1-YNp" secondAttribute="trailing" constant="10" id="mZW-8N-0YD"/>
+                    <constraint firstItem="UTd-JX-ZFc" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="qM9-yL-AD2"/>
+                    <constraint firstItem="jgx-LU-RQx" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="t0c-Nd-fWk"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="friendName" destination="UTd-JX-ZFc" id="ZzE-9W-s41"/>
+                <outlet property="lastMessage" destination="zs2-x1-YNp" id="v5o-fA-ZdN"/>
+                <outlet property="photoProfile" destination="jgx-LU-RQx" id="eW6-l9-w1x"/>
+            </connections>
+            <point key="canvasLocation" x="115.26717557251908" y="50"/>
+        </tableViewCell>
+    </objects>
+</document>

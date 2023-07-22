@@ -18,8 +18,18 @@ class MenuViewConroller: UIViewController {
     let myView = UIView(frame: CGRect(x: 50, y: 50, width: UIScreen.main.bounds.size.width - 100, height: UIScreen.main.bounds.size.height - 100))
     let image = UIImageView(image: UIImage(named: "offline"))
     
+
+    let year = (Calendar.current.component(.year, from: Date()))
+    let month = (Calendar.current.component(.month, from: Date()))
+    let day = (Calendar.current.component(.day, from: Date()))
+    let hours = (Calendar.current.component(.hour, from: Date()))
+    let minutes = (Calendar.current.component(.minute, from: Date()))
+    let seconds = (Calendar.current.component(.second, from: Date()))
+
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        print(getTime())
         backGround.alpha = 0.5
         backGround.blur()
         myView.backgroundColor = .gray.withAlphaComponent(0.9)
@@ -44,7 +54,12 @@ class MenuViewConroller: UIViewController {
  //       print(UserDefaults.standard.integer(forKey: "NoSchool"), "NoSchoolMenu")
     }
     
-  
+    @IBAction func goToMessangeri(_ sender: UIButton) {
+        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "ListMessageVC") as! ListMessagesViewController
+        self.navigationController?.pushViewController(goTodetails, animated: true)
+    }
+    
+    
     @IBAction func goToSetting(_ sender: UIButton) {
         let goTodetails = storyboard?.instantiateViewController(withIdentifier: "FavoriteVC") as! FavoriteViewController
 
@@ -67,5 +82,26 @@ class MenuViewConroller: UIViewController {
                 }
             }
         }
+    }
+}
+
+extension MenuViewConroller{
+    func getTime() -> Date{
+        let year = (Calendar.current.component(.year, from: Date()))
+        let month = (Calendar.current.component(.month, from: Date()))
+        let day = (Calendar.current.component(.day, from: Date()))
+        let hours = (Calendar.current.component(.hour, from: Date()))
+        let minutes = (Calendar.current.component(.minute, from: Date()))
+        let seconds = (Calendar.current.component(.second, from: Date()))
+        
+        let isoDate = "\(year)-\(month)-\(day) \(hours):\(minutes):\(seconds)"
+
+         let dateFormatter = DateFormatter()
+         //dateFormatter.locale = Locale(identifier: "fr_FR") // set locale to reliable US_POSIX
+         dateFormatter.setLocalizedDateFormatFromTemplate("yyyy-MM-dd HH:mm:ss")
+        //dateFormatter.locale = NSLocale.current
+         dateFormatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        let date = dateFormatter.date(from:isoDate)
+        return date!
     }
 }

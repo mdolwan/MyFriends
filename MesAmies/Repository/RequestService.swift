@@ -23,6 +23,8 @@ final class RequestService {
     static var  gettenLevel = [String]()
     static var nameArray = [String]()
     static var idArray = [String]()
+    static var  gettenFromId = [String]() // for allLastMessages
+    static var  gettenToId = [String]() // for allLastMessages
 //    static var  gettenStudent = [String]()
 //    static var  gettenStudentId = [Int]()
     static var  chatId = [Int]()  // For MessengerViewController
@@ -293,8 +295,28 @@ final class RequestService {
                 return
             }
             callback(.success(dataDecoded))
+            }
         }
+    
+    func getAllLastMessages(url: String, method: HTTPMethod, parameters: Parameters, callback: @escaping(Result<Allmessages,RequestError>)-> Void){
+        let urlFull = URL(string: api + url)
+        session.requestAllLastMessages(url: urlFull!, method: HTTPMethod.post, parameters: parameters){ dataResponse in
+        
+            guard let data = dataResponse.data else {
+                callback(.failure(.noData))
+                return
+            }
+            guard  dataResponse.response?.statusCode == 200 else {
+                callback(.failure(.invalidResponse))
+                return
+            }
+            guard let dataDecoded = try? JSONDecoder().decode(Allmessages.self, from: data) else {
+                callback(.failure(.undecodableData))
+                return
+            }
+            callback(.success(dataDecoded))
         }
+    }
     
     func uploadImageProfile(multipartFromData: MultipartFormData, url: String, method: HTTPMethod, callback: @escaping(Result<UploadPhotoElement,RequestError>)-> Void){
         let urlFull = URL(string: api + url)!

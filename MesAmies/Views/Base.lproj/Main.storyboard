@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="eq5-CZ-G2z">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="eq5-CZ-G2z">
     <device id="retina6_7" orientation="portrait" appearance="light"/>
     <dependencies>
         <deployment identifier="iOS"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -18,7 +18,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="5AJ-09-c7T" userLabel="Primary Table View">
-                                <rect key="frame" x="0.0" y="91" width="428" height="752"/>
+                                <rect key="frame" x="0.0" y="44" width="428" height="833"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="cellOfPrimaryStudent" rowHeight="150" id="d3Q-Xu-Jev" customClass="PrimaryStudentTableViewCell" customModule="MesAmies" customModuleProvider="target">
@@ -356,6 +356,19 @@
                                     </button>
                                 </subviews>
                             </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tUK-Pc-mX1">
+                                <rect key="frame" x="91" y="651" width="250" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.32709400701293917" green="0.7175658345" blue="0.40542163921117258" alpha="0.45522842926232993" colorSpace="custom" customColorSpace="displayP3"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="tinted" title="Messenger">
+                                    <color key="baseForegroundColor" systemColor="labelColor"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="goToMessangeri:" destination="0K2-Uj-yrY" eventType="touchUpInside" id="Cep-NS-nBb"/>
+                                    <segue destination="oBh-Fj-oeo" kind="presentation" modalPresentationStyle="fullScreen" id="Mhz-O5-pmh"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="MCM-YV-f6U"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -386,7 +399,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xiF-6I-yja">
-                                <rect key="frame" x="20" y="822" width="388" height="50"/>
+                                <rect key="frame" x="20" y="856" width="388" height="50"/>
                                 <color key="backgroundColor" systemColor="labelColor"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="50" id="J7z-cY-eBk"/>
@@ -764,7 +777,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="l3p-OL-sDH">
-                                <rect key="frame" x="0.0" y="91" width="428" height="835"/>
+                                <rect key="frame" x="0.0" y="44" width="428" height="882"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="cell" rowHeight="93" id="NM5-tn-bkw" customClass="FavoriteTableViewCell" customModule="MesAmies" customModuleProvider="target">
@@ -864,7 +877,7 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="E4U-YF-1vl"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="iRC-G8-tRd">
-                        <rect key="frame" x="0.0" y="47" width="428" height="44"/>
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
@@ -876,6 +889,53 @@
             </objects>
             <point key="canvasLocation" x="3504" y="1573"/>
         </scene>
+        <!--List Messages View Controller-->
+        <scene sceneID="Oh8-9E-K4U">
+            <objects>
+                <viewController storyboardIdentifier="ListMessageVC" id="Ttg-JP-zle" customClass="ListMessagesViewController" customModule="MesAmies" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="XNy-qN-oYE">
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="926"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="qHd-wc-es9">
+                                <rect key="frame" x="0.0" y="44" width="428" height="882"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="CellAllMessages" rowHeight="150" id="N9L-LU-RLQ" customClass="ListMessangerTableViewCell" customModule="MesAmies" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="428" height="150"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="N9L-LU-RLQ" id="0Ft-8a-N5A">
+                                            <rect key="frame" x="0.0" y="0.0" width="428" height="150"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="uNj-K6-UZP"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="uNj-K6-UZP" firstAttribute="trailing" secondItem="qHd-wc-es9" secondAttribute="trailing" id="BCo-LA-Ekv"/>
+                            <constraint firstItem="qHd-wc-es9" firstAttribute="top" secondItem="uNj-K6-UZP" secondAttribute="top" id="GSE-bL-PGM"/>
+                            <constraint firstItem="uNj-K6-UZP" firstAttribute="bottom" secondItem="qHd-wc-es9" secondAttribute="bottom" id="Idb-I5-3X1"/>
+                            <constraint firstItem="qHd-wc-es9" firstAttribute="leading" secondItem="uNj-K6-UZP" secondAttribute="leading" id="RvI-4e-Rxn"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="gSm-Yu-rZg">
+                        <barButtonItem key="leftBarButtonItem" image="arrowshape.turn.up.backward.2" catalog="system" id="uWv-YN-yqf">
+                            <connections>
+                                <action selector="goBack:" destination="Ttg-JP-zle" id="bs9-tg-KRx"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="lastAllMessageTableView" destination="qHd-wc-es9" id="1bd-0p-2Jz"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Rpq-LM-9Rq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="5674.7663551401865" y="1562.8509719222463"/>
+        </scene>
         <!--Navigation Controller-->
         <scene sceneID="faX-zA-2VX">
             <objects>
@@ -883,7 +943,7 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="dMI-2m-Bld"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="g4y-38-5gF">
-                        <rect key="frame" x="0.0" y="47" width="428" height="44"/>
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
@@ -932,7 +992,7 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="zKb-qZ-mQp">
-                                <rect key="frame" x="5" y="72" width="418" height="770"/>
+                                <rect key="frame" x="5" y="72" width="418" height="721"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <color key="separatorColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <prototypes>
@@ -964,7 +1024,7 @@
                                 </prototypes>
                             </tableView>
                             <stackView opaque="NO" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4Zv-Oi-3dE">
-                                <rect key="frame" x="5" y="847" width="418" height="40"/>
+                                <rect key="frame" x="5" y="798" width="418" height="40"/>
                                 <subviews>
                                     <textView verifyAmbiguity="ignoreSizes" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="c2U-cq-bIQ">
                                         <rect key="frame" x="0.0" y="0.0" width="378" height="40"/>
@@ -1011,7 +1071,15 @@
                             <constraint firstItem="XMq-8H-Asw" firstAttribute="trailing" secondItem="5oz-fh-1T5" secondAttribute="trailing" constant="5" id="oFi-eG-IaA"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="BQd-YL-ZH8"/>
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="BQd-YL-ZH8">
+                        <barButtonItem key="rightBarButtonItem" image="message" catalog="system" style="plain" id="bnn-W7-nsO" userLabel="Back">
+                            <connections>
+                                <action selector="BackToMessangeri:" destination="zGS-LM-Sjx" id="f5e-Mx-2zF"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="messageTextField" destination="c2U-cq-bIQ" id="TGV-AH-vN8"/>
                         <outlet property="messangerTableView" destination="zKb-qZ-mQp" id="gWR-Nn-qXq"/>
@@ -1031,7 +1099,7 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="FUZ-AZ-yd9"/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="P3Q-Md-2Ic">
-                        <rect key="frame" x="0.0" y="47" width="428" height="44"/>
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
                     </navigationBar>
                     <nil name="viewControllers"/>
@@ -1043,12 +1111,33 @@
             </objects>
             <point key="canvasLocation" x="1792" y="2291"/>
         </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="zAc-jN-fqa">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="oBh-Fj-oeo" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="DbL-eH-FhG"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="jGY-o0-Z1h">
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Ttg-JP-zle" kind="relationship" relationship="rootViewController" id="pby-Yw-enE"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="2V1-IM-76Q" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="4616.3551401869154" y="1562.8509719222463"/>
+        </scene>
     </scenes>
     <inferredMetricsTieBreakers>
         <segue reference="wyA-i5-PHo"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="BG" width="1098" height="1024"/>
+        <image name="arrowshape.turn.up.backward.2" catalog="system" width="128" height="86"/>
+        <image name="message" catalog="system" width="128" height="116"/>
         <image name="send" width="210" height="216"/>
         <systemColor name="labelColor">
             <color red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

@@ -23,3 +23,23 @@ struct GetMessage: Codable  {
 
 typealias GetMessages = [GetMessage]
 
+/*
+ import Foundation
+
+ // MARK: - Allmessage
+ struct Allmessage: Codable {
+     let id, name, fromID, toID: String
+     let text, time: String
+
+     enum CodingKeys: String, CodingKey {
+         case id
+         case name
+         case fromID
+         case toID
+         case text
+         case time
+     }
+ }
+
+ typealias Allmessages = [Allmessage]
+ */

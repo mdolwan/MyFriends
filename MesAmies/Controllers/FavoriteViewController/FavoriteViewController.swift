@@ -81,12 +81,10 @@ extension FavoriteViewController{
                             RequestService.idArray.append(getStatus[i].hisID)
                         }
                     }
-                    
                     DispatchQueue.main.async { [self] in
                         favoriteTableView.reloadData()
                     }
                 })
-               
             case .failure(let error):
                 print(error)
             }

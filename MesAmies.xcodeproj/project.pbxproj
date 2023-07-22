@@ -24,6 +24,10 @@
 		F67704CC28F2E13B00A0EDC0 /* uploadPhoto.json in Resources */ = {isa = PBXBuildFile; fileRef = F67704CB28F2E13B00A0EDC0 /* uploadPhoto.json */; };
 		F67778FF2829B09300AEAC5E /* MesamiesSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67778FE2829B09300AEAC5E /* MesamiesSession.swift */; };
 		F67779052829C4A100AEAC5E /* RequestService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67779042829C4A100AEAC5E /* RequestService.swift */; };
+		F678EC982A6B105800A02837 /* Allmessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = F678EC972A6B105800A02837 /* Allmessages.swift */; };
+		F67C152B2A69832C007F9539 /* ListMessagesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67C152A2A69832C007F9539 /* ListMessagesViewController.swift */; };
+		F67C152F2A698466007F9539 /* ListMessangerTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67C152D2A698466007F9539 /* ListMessangerTableViewCell.swift */; };
+		F67C15302A698466007F9539 /* ListMessangerTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = F67C152E2A698466007F9539 /* ListMessangerTableViewCell.xib */; };
 		F68387472A6409D600063018 /* PaddingLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68387462A6409D600063018 /* PaddingLabel.swift */; };
 		F6940016284E8F2E00712EBE /* FakeMesAmiesSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6940015284E8F2E00712EBE /* FakeMesAmiesSession.swift */; };
 		F694001A284E911100712EBE /* FakeResponseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6940019284E911100712EBE /* FakeResponseData.swift */; };
@@ -119,6 +123,10 @@
 		F67704CB28F2E13B00A0EDC0 /* uploadPhoto.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = uploadPhoto.json; sourceTree = "<group>"; };
 		F67778FE2829B09300AEAC5E /* MesamiesSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MesamiesSession.swift; sourceTree = "<group>"; };
 		F67779042829C4A100AEAC5E /* RequestService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestService.swift; sourceTree = "<group>"; };
+		F678EC972A6B105800A02837 /* Allmessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Allmessages.swift; sourceTree = "<group>"; };
+		F67C152A2A69832C007F9539 /* ListMessagesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListMessagesViewController.swift; sourceTree = "<group>"; };
+		F67C152D2A698466007F9539 /* ListMessangerTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListMessangerTableViewCell.swift; sourceTree = "<group>"; };
+		F67C152E2A698466007F9539 /* ListMessangerTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ListMessangerTableViewCell.xib; sourceTree = "<group>"; };
 		F68387462A6409D600063018 /* PaddingLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaddingLabel.swift; sourceTree = "<group>"; };
 		F6940015284E8F2E00712EBE /* FakeMesAmiesSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeMesAmiesSession.swift; sourceTree = "<group>"; };
 		F6940019284E911100712EBE /* FakeResponseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeResponseData.swift; sourceTree = "<group>"; };
@@ -256,6 +264,24 @@
 				F68387462A6409D600063018 /* PaddingLabel.swift */,
 			);
 			path = Repository;
+			sourceTree = "<group>";
+		};
+		F67C15292A6982F6007F9539 /* ListMessages */ = {
+			isa = PBXGroup;
+			children = (
+				F67C152C2A698432007F9539 /* Cells */,
+				F67C152A2A69832C007F9539 /* ListMessagesViewController.swift */,
+			);
+			path = ListMessages;
+			sourceTree = "<group>";
+		};
+		F67C152C2A698432007F9539 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				F67C152D2A698466007F9539 /* ListMessangerTableViewCell.swift */,
+				F67C152E2A698466007F9539 /* ListMessangerTableViewCell.xib */,
+			);
+			path = Cells;
 			sourceTree = "<group>";
 		};
 		F69465A02850155000EB61CB /* GetMessagesTests */ = {
@@ -477,6 +503,7 @@
 				F6BDC9A92970546A000EC739 /* NoSchool.swift */,
 				F6B7E22229A2023600C9E50A /* Favorite.swift */,
 				F629F57029A2D2F800D4DEA3 /* FavoriteAll.swift */,
+				F678EC972A6B105800A02837 /* Allmessages.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -484,6 +511,7 @@
 		F6D5913B281C1C5E00F32F59 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				F67C15292A6982F6007F9539 /* ListMessages */,
 				F6BC4F1A29A2863D00367276 /* FavoriteViewController */,
 				F6C605ED283FDA3D00FA48AE /* Massenger */,
 				F69B4385283D458B00B2D25F /* PrimaryViewController */,
@@ -635,6 +663,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F6C8DAB22849DF6100BC2AD2 /* SenderTableViewCell.xib in Resources */,
+				F67C15302A698466007F9539 /* ListMessangerTableViewCell.xib in Resources */,
 				F6D59116281C1B1900F32F59 /* LaunchScreen.storyboard in Resources */,
 				F6D59113281C1B1900F32F59 /* Assets.xcassets in Resources */,
 				F6C8DAB62849DF7600BC2AD2 /* RecieverTableViewCell.xib in Resources */,
@@ -780,6 +809,8 @@
 				F6BF45EE2845630F00BA67DB /* MenuViewConroller.swift in Sources */,
 				F694659F28500AE400EB61CB /* NewSchool.swift in Sources */,
 				F672065A28E3206D00C125B2 /* AlertControllerStruct.swift in Sources */,
+				F67C152B2A69832C007F9539 /* ListMessagesViewController.swift in Sources */,
+				F67C152F2A698466007F9539 /* ListMessangerTableViewCell.swift in Sources */,
 				F67779052829C4A100AEAC5E /* RequestService.swift in Sources */,
 				F6C970A72837C79500B5F764 /* ReponseSignIn.swift in Sources */,
 				F6D5910B281C1B1700F32F59 /* SignInViewController.swift in Sources */,
@@ -805,6 +836,7 @@
 				F6BC2FDD28468A4E0078B526 /* GetMessages.swift in Sources */,
 				F69A67CA2829208F00439DD6 /* SettingViewController.swift in Sources */,
 				F67778FF2829B09300AEAC5E /* MesamiesSession.swift in Sources */,
+				F678EC982A6B105800A02837 /* Allmessages.swift in Sources */,
 				F6D59109281C1B1700F32F59 /* SceneDelegate.swift in Sources */,
 				F6E5F5D7282AFC7E0089504D /* SignUp.swift in Sources */,
 				F6C9C7DD283D04B500728FE8 /* PrimaryViewController.swift in Sources */,
