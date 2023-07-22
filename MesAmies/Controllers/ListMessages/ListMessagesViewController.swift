@@ -15,7 +15,7 @@ class ListMessagesViewController: UIViewController, UITableViewDelegate, UITable
     var repository : RequestService = RequestService()
     let listEmptyLabel = UILabel()
     var api = "ListMessenger.php"
-    var status = String()
+   // var status = String()
     override func viewDidLoad() {
         super.viewDidLoad()
         self.navigationItem.title = "Messanger"
@@ -23,17 +23,18 @@ class ListMessagesViewController: UIViewController, UITableViewDelegate, UITable
         UIBarButtonItem.appearance().tintColor = UIColor.black
         lastAllMessageTableView.delegate = self
         lastAllMessageTableView.dataSource = self
+        lastAllMessageTableView.register(UINib(nibName: "ListMessangerTableViewCell", bundle: nil), forCellReuseIdentifier: "CellAllMessages")
+    }
+    override func viewWillAppear(_ animated: Bool) {
+           super.viewWillAppear(animated)
         RequestService.chatId.removeAll()
         RequestService.nameArray.removeAll()
         RequestService.messageTime.removeAll()
         RequestService.userMessage.removeAll()
         RequestService.gettenFromId.removeAll()
         RequestService.gettenToId.removeAll()
-        lastAllMessageTableView.register(UINib(nibName: "ListMessangerTableViewCell", bundle: nil), forCellReuseIdentifier: "CellAllMessages")
-        //
-       getAllMessange()
-        //
-    }
+        getAllMessange()
+        }
     
     @IBAction func goBack(_ sender: UIBarButtonItem) {
         self.dismiss(animated: true, completion: nil)
@@ -61,14 +62,7 @@ class ListMessagesViewController: UIViewController, UITableViewDelegate, UITable
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let goToMessenger = storyboard?.instantiateViewController(withIdentifier: "MessengerVC") as! MessengerViewController
         goToMessenger.friendName = RequestService.nameArray[indexPath.row]
-        if (RequestService.gettenFromId[indexPath.row] == String(UserDefaults.standard.integer(forKey: "id")))
-        {
-            goToMessenger.friendId = Int(RequestService.gettenToId[indexPath.row])!
-        }
-        else
-        {
-            goToMessenger.friendId =  Int(RequestService.gettenFromId[indexPath.row])!
-        }
+        goToMessenger.friendId = RequestService.gettenFromId[indexPath.row] == String(UserDefaults.standard.integer(forKey: "id")) ?  Int(RequestService.gettenToId[indexPath.row])! : Int(RequestService.gettenFromId[indexPath.row])!
         self.navigationController?.pushViewController(goToMessenger, animated: true)
     }
 }

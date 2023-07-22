@@ -25,11 +25,11 @@
                     </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UTd-JX-ZFc">
                         <rect key="frame" x="100" y="5" width="283" height="113"/>
-                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                         <nil key="textColor"/>
                         <nil key="highlightedColor"/>
                     </label>
-                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="jgx-LU-RQx">
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="jgx-LU-RQx">
                         <rect key="frame" x="10" y="24" width="80" height="80"/>
                         <constraints>
                             <constraint firstAttribute="width" constant="80" id="maP-1b-TEA"/>
@@ -39,6 +39,7 @@
                 </subviews>
                 <constraints>
                     <constraint firstItem="zs2-x1-YNp" firstAttribute="top" secondItem="UTd-JX-ZFc" secondAttribute="bottom" constant="5" id="8QZ-9n-d7L"/>
+                    <constraint firstItem="jgx-LU-RQx" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="MBB-WF-Kd3"/>
                     <constraint firstItem="zs2-x1-YNp" firstAttribute="leading" secondItem="jgx-LU-RQx" secondAttribute="trailing" constant="10" id="Mea-Dc-zla"/>
                     <constraint firstAttribute="bottom" secondItem="zs2-x1-YNp" secondAttribute="bottom" constant="5" id="RID-9V-7Qc"/>
                     <constraint firstItem="UTd-JX-ZFc" firstAttribute="leading" secondItem="jgx-LU-RQx" secondAttribute="trailing" constant="10" id="VJr-fa-8us"/>
@@ -46,7 +47,6 @@
                     <constraint firstAttribute="trailing" secondItem="UTd-JX-ZFc" secondAttribute="trailing" constant="10" id="lSc-y6-fDY"/>
                     <constraint firstAttribute="trailing" secondItem="zs2-x1-YNp" secondAttribute="trailing" constant="10" id="mZW-8N-0YD"/>
                     <constraint firstItem="UTd-JX-ZFc" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="qM9-yL-AD2"/>
-                    <constraint firstItem="jgx-LU-RQx" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="t0c-Nd-fWk"/>
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>

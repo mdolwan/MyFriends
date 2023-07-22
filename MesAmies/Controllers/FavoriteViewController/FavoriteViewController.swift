@@ -14,7 +14,7 @@ class FavoriteViewController: UIViewController, UITableViewDelegate, UITableView
     var repository : RequestService = RequestService()
     let listEmptyLabel = UILabel()
     var api = "favorite.php"
-    var status = String()
+   // var status = String()
     override func viewDidLoad() {
         super.viewDidLoad()
         self.navigationItem.title = "Favorite"
