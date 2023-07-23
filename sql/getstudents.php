@@ -5,18 +5,21 @@ $userid = $_POST['userId'];
 $level = $_POST['level'];
 $name = $_POST['username'];
 $page = $_POST['page'];
-//$userid = 2;
+$year = $_POST['year'];
+
+//$userid = 1;
 //$level = "إعدادي";
 //$name = "";
 //$page = 0;
+//$year = '1950';
 
 $json_array = array();
 $sql=" select schools.id as sid, schools.school as sschool, schools.level as slevel,
        user.userid as uuserid, user.username as uusername,
        recordedSchools.schoolid as rschoolid, recordedSchools.userid as ruserid, recordedSchools.year as ryear
        from schools, user, recordedSchools
-       where schools.id = recordedSchools.schoolid and user.userid = recordedSchools.userid AND NOT recordedSchools.userid = '$userid'
-       and schools.level = '$level' and schools.id in (select schoolid from recordedSchools where userid ='$userid') AND LOWER(user.username) LIKE LOWER('%$name%') LIMIT 20 OFFSET ".($page * 20);
+       where schools.id = recordedSchools.schoolid and user.userid = recordedSchools.userid  AND NOT recordedSchools.userid = '$userid' and year like '%$year%' and schools.level = '$level' and schools.id in (select schoolid from recordedSchools where userid ='$userid') AND LOWER(user.username) LIKE LOWER('%$name%')  LIMIT 20 OFFSET ".($page * 20);
+
 $result = $conn->query($sql);
  if ($result->num_rows > 0) {
      $json_array = array();

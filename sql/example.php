@@ -1,9 +1,9 @@
 <?php
 
-//$userId = $_POST['userId'];
-//$level = $_POST['level'];
-//$name = $_POST['username'];
-//$page = $_POST['page'];
+$userId = $_POST['userId'];
+$level = $_POST['level'];
+$name = $_POST['username'];
+$page = $_POST['page'];
 
 $userId = "1";
 $level = "one";
@@ -64,7 +64,5 @@ $sql1 = "UPDATE Customers SET ".$ufield." WHERE CustomerID = 1";
 echo $sql;
 echo $sql1;
 ?>
-
-
-
+        
 

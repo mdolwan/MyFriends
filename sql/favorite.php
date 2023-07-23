@@ -27,12 +27,7 @@ if ($wanted == "all") {
           $row_array['hisId'] ="-1";
           $row_array['Username'] ="no";
           $row_array['result'] = "no";
-//          $hisId = "-1";
-//          $username = 'no';
-//          $result = "no";
-         // $getData = array("hisID" => $hisId, "username" => $username, "result" => $result);
           array_push($json_array, $row_array);
-          //array_push($json_array, $getData);
        }
 }
  if ($wanted == "toKnow")

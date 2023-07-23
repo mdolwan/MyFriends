@@ -16,6 +16,7 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     var page : Int = 0
     var level = String()
     var studentSearched : String = ""
+    var year : String = ""
     var userId = UserDefaults.standard.integer(forKey: "id")
     var url : URL?
     let api = "getstudents.php"
@@ -186,6 +187,7 @@ extension PrimaryViewController{
     }
     @objc func getStudentObjt(){
         studentSearched = ""
+        year = ""
         removeAllArray()
         page = 0
         essentialSearch(pagining: false)
@@ -212,20 +214,29 @@ extension PrimaryViewController{
     }
     @objc func searchStudet(){
         var textField = UITextField()
-             let alert = UIAlertController(title: "Search", message: "", preferredStyle: .alert)
+             let alert = UIAlertController(title: "Search For Name and\\or Year", message: nil, preferredStyle: .alert)
              alert.addTextField { alertTextField in
-                 alertTextField.placeholder = "name"
+                 alertTextField.placeholder = "Enter Name"
                  textField = alertTextField
+                 textField.translatesAutoresizingMaskIntoConstraints = false
+             }
+                 var textField2 = UITextField()
+                 alert.addTextField { alertTextField2 in
+                     alertTextField2.placeholder = "Enter Year"
+                     textField2 = alertTextField2
+                     textField2.translatesAutoresizingMaskIntoConstraints = false
              }
         let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
              let action = UIAlertAction(title: "OK", style: .default) { action in
                  self.studentSearched = textField.text!
-                 self.self.removeAllArray()
+                 self.year = textField2.text!
+                 self.removeAllArray()
                  self.essentialSearch(pagining: false)
              }
              alert.addAction(cancelAction)
              alert.addAction(action)
-             present(alert, animated: true, completion: nil)
+            present(alert, animated: true, completion: nil)
+        
     }
     private func removeAllArray(){
         finalIdArray.removeAll()
@@ -241,6 +252,7 @@ extension PrimaryViewController{
             "userId": UserDefaults.standard.integer(forKey: "id"),
             "level": level,
             "username": self.studentSearched,
+            "year": self.year,
             "page": page
         ]
         repository.getStudent(pagining: pagining, url: api, method: .post, parameters: parameters) { result in
