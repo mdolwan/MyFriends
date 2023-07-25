@@ -14,7 +14,7 @@ $json_array = array();
 $sql="select distinct(year) as years from recordedSchools
       where schoolid in
       (select recordedSchools.schoolid from recordedSchools, schools
-       where schools.id = recordedSchools.schoolid and schools.level = '$level' and recordedSchools.userid = '$userid')";
+       where schools.id = recordedSchools.schoolid and schools.level = '$level' and recordedSchools.userid = '$userid') order by year";
 $result = $conn->query($sql);
  if ($result->num_rows > 0) {
      $json_array = array();
