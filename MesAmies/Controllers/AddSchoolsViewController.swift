@@ -67,10 +67,7 @@ class AddSchoolsViewController: UIViewController, UIPickerViewDelegate, UIPicker
         createActivityIndicator()
         
         // MARK: - Get All Cities available
-        let parameters : Parameters = [
-            : // This Query don't need to Parameters, becuase it is SELECT * FROM TABLE
-        ]
-       
+        let parameters : Parameters = [  : ]
         repository.getAllCity(url: api, method: .post, parameters: parameters) { dataResponse in
             switch dataResponse {
             case .success(let cities):
@@ -91,7 +88,7 @@ class AddSchoolsViewController: UIViewController, UIPickerViewDelegate, UIPicker
     }
     
     @IBAction func closeAddVC(_ sender: Any) {
-        dismiss(animated: true)
+        dismiss(animated:true)
     }
     // MARK: - For Hide PickerView
     @objc func closePicker(){
@@ -337,12 +334,12 @@ extension AddSchoolsViewController{
            self.mainView.isHidden = true
         }
     }
-    func  createYears()->[Int]{
-        var tempArray = [Int]()
-        for i in 1945...Calendar.current.component(.year, from: Date()){
-            tempArray.append(i)
-        }
-        return tempArray
-    }
+//    func  createYears()->[Int]{
+//        var tempArray = [Int]()
+//        for i in 1945...Calendar.current.component(.year, from: Date()){
+//            tempArray.append(i)
+//        }
+//        return tempArray
+//    }
 }
                                      

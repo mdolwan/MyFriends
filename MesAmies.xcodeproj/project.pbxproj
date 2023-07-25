@@ -10,6 +10,8 @@
 		1DA1FD24D4B4267D55EA41C4 /* Pods_MesAmiesTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE3D0380AA12D450AC48739C /* Pods_MesAmiesTests.framework */; };
 		3B91A0C0687FB3DDEFC94A64 /* Pods_MesAmies_MesAmiesUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE7BEDE2D6E52E20265F9228 /* Pods_MesAmies_MesAmiesUITests.framework */; };
 		C9E8CF6D8FFE8D6BF912134F /* Pods_MesAmies.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 420E883D16FC534F3A9D7D0D /* Pods_MesAmies.framework */; };
+		F614E70F2A6F107E00A343F8 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F614E70E2A6F107E00A343F8 /* SearchViewController.swift */; };
+		F614E7112A6F174F00A343F8 /* ViewControllerExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = F614E7102A6F174F00A343F8 /* ViewControllerExtension.swift */; };
 		F629F57129A2D2F800D4DEA3 /* FavoriteAll.swift in Sources */ = {isa = PBXBuildFile; fileRef = F629F57029A2D2F800D4DEA3 /* FavoriteAll.swift */; };
 		F64C13A2296E29E800ADB550 /* City.swift in Sources */ = {isa = PBXBuildFile; fileRef = F64C13A1296E29E800ADB550 /* City.swift */; };
 		F65B23AF292D09F10057229B /* DetailsUserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65B23AE292D09F10057229B /* DetailsUserViewController.swift */; };
@@ -29,6 +31,7 @@
 		F67C152F2A698466007F9539 /* ListMessangerTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67C152D2A698466007F9539 /* ListMessangerTableViewCell.swift */; };
 		F67C15302A698466007F9539 /* ListMessangerTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = F67C152E2A698466007F9539 /* ListMessangerTableViewCell.xib */; };
 		F68387472A6409D600063018 /* PaddingLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68387462A6409D600063018 /* PaddingLabel.swift */; };
+		F68F29E02A70342C00EAB4CA /* getYears.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68F29DF2A70342C00EAB4CA /* getYears.swift */; };
 		F6940016284E8F2E00712EBE /* FakeMesAmiesSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6940015284E8F2E00712EBE /* FakeMesAmiesSession.swift */; };
 		F694001A284E911100712EBE /* FakeResponseData.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6940019284E911100712EBE /* FakeResponseData.swift */; };
 		F694001C284E922B00712EBE /* MesAmies.json in Resources */ = {isa = PBXBuildFile; fileRef = F694001B284E922B00712EBE /* MesAmies.json */; };
@@ -108,6 +111,8 @@
 		AE3D0380AA12D450AC48739C /* Pods_MesAmiesTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MesAmiesTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE7BEDE2D6E52E20265F9228 /* Pods_MesAmies_MesAmiesUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_MesAmies_MesAmiesUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BDFCBC613217B4A428399EEF /* Pods-MesAmies-MesAmiesUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MesAmies-MesAmiesUITests.debug.xcconfig"; path = "Target Support Files/Pods-MesAmies-MesAmiesUITests/Pods-MesAmies-MesAmiesUITests.debug.xcconfig"; sourceTree = "<group>"; };
+		F614E70E2A6F107E00A343F8 /* SearchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewController.swift; sourceTree = "<group>"; };
+		F614E7102A6F174F00A343F8 /* ViewControllerExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewControllerExtension.swift; sourceTree = "<group>"; };
 		F629F57029A2D2F800D4DEA3 /* FavoriteAll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteAll.swift; sourceTree = "<group>"; };
 		F64C13A1296E29E800ADB550 /* City.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = City.swift; sourceTree = "<group>"; };
 		F659339C6D974FF252F87EF7 /* Pods-MesAmies.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MesAmies.debug.xcconfig"; path = "Target Support Files/Pods-MesAmies/Pods-MesAmies.debug.xcconfig"; sourceTree = "<group>"; };
@@ -128,6 +133,7 @@
 		F67C152D2A698466007F9539 /* ListMessangerTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListMessangerTableViewCell.swift; sourceTree = "<group>"; };
 		F67C152E2A698466007F9539 /* ListMessangerTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = ListMessangerTableViewCell.xib; sourceTree = "<group>"; };
 		F68387462A6409D600063018 /* PaddingLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaddingLabel.swift; sourceTree = "<group>"; };
+		F68F29DF2A70342C00EAB4CA /* getYears.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = getYears.swift; sourceTree = "<group>"; };
 		F6940015284E8F2E00712EBE /* FakeMesAmiesSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeMesAmiesSession.swift; sourceTree = "<group>"; };
 		F6940019284E911100712EBE /* FakeResponseData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeResponseData.swift; sourceTree = "<group>"; };
 		F694001B284E922B00712EBE /* MesAmies.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = MesAmies.json; sourceTree = "<group>"; };
@@ -261,7 +267,6 @@
 			children = (
 				F67778FE2829B09300AEAC5E /* MesamiesSession.swift */,
 				F67779042829C4A100AEAC5E /* RequestService.swift */,
-				F68387462A6409D600063018 /* PaddingLabel.swift */,
 			);
 			path = Repository;
 			sourceTree = "<group>";
@@ -333,6 +338,7 @@
 			isa = PBXGroup;
 			children = (
 				F69B4386283D45AA00B2D25F /* Cells */,
+				F614E70E2A6F107E00A343F8 /* SearchViewController.swift */,
 				F6C9C7DC283D04B500728FE8 /* PrimaryViewController.swift */,
 			);
 			path = PrimaryViewController;
@@ -385,8 +391,10 @@
 		F6C28E3B28EB43410076BA9E /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				F68387462A6409D600063018 /* PaddingLabel.swift */,
 				F672065928E3206D00C125B2 /* AlertControllerStruct.swift */,
 				F6C28E3C28EB43550076BA9E /* Image+.swift */,
+				F614E7102A6F174F00A343F8 /* ViewControllerExtension.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -504,6 +512,7 @@
 				F6B7E22229A2023600C9E50A /* Favorite.swift */,
 				F629F57029A2D2F800D4DEA3 /* FavoriteAll.swift */,
 				F678EC972A6B105800A02837 /* Allmessages.swift */,
+				F68F29DF2A70342C00EAB4CA /* getYears.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -820,7 +829,9 @@
 				F65B23AF292D09F10057229B /* DetailsUserViewController.swift in Sources */,
 				F69B4388283D45FF00B2D25F /* PrimaryStudentTableViewCell.swift in Sources */,
 				F6E5F5CF282AFBE60089504D /* Reponse.swift in Sources */,
+				F614E70F2A6F107E00A343F8 /* SearchViewController.swift in Sources */,
 				F6D59111281C1B1700F32F59 /* MesAmies.xcdatamodeld in Sources */,
+				F68F29E02A70342C00EAB4CA /* getYears.swift in Sources */,
 				F6B7E22329A2023600C9E50A /* Favorite.swift in Sources */,
 				F6BDFF6B29950F5A00CF4F32 /* MessangerVC.swift in Sources */,
 				F6D59107281C1B1700F32F59 /* AppDelegate.swift in Sources */,
@@ -844,6 +855,7 @@
 				F6667E44296DE4C500AD1FE5 /* Street.swift in Sources */,
 				F6C8DAB12849DF6100BC2AD2 /* SenderTableViewCell.swift in Sources */,
 				F6E5F5D5282AFC520089504D /* SignIn.swift in Sources */,
+				F614E7112A6F174F00A343F8 /* ViewControllerExtension.swift in Sources */,
 				F68387472A6409D600063018 /* PaddingLabel.swift in Sources */,
 				F64C13A2296E29E800ADB550 /* City.swift in Sources */,
 				F6C62713291185DA00C78210 /* AddSchoolsViewController.swift in Sources */,

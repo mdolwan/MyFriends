@@ -100,6 +100,104 @@
             </objects>
             <point key="canvasLocation" x="3502.5" y="2291.1971830985917"/>
         </scene>
+        <!--Search View Controller-->
+        <scene sceneID="afB-uV-tYz">
+            <objects>
+                <viewController storyboardIdentifier="searchVC" id="bAx-YF-cqZ" customClass="SearchViewController" customModule="MesAmies" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="yXs-4L-DXq">
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="926"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kgY-hc-Vi9">
+                                <rect key="frame" x="43" y="352" width="342" height="233"/>
+                                <subviews>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="U94-Sf-8ok" userLabel="Name">
+                                        <rect key="frame" x="10" y="57" width="322" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="EbQ-Zk-x4J"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="GA2-xb-rHc" userLabel="Year">
+                                        <rect key="frame" x="10" y="117" width="322" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="nyL-KI-9VO"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                        <connections>
+                                            <action selector="textFieldDidBeginEditing:" destination="bAx-YF-cqZ" eventType="editingDidEnd" id="EDX-gw-89q"/>
+                                        </connections>
+                                    </textField>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UD8-af-pBp">
+                                        <rect key="frame" x="181" y="177" width="141" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="Search"/>
+                                        <connections>
+                                            <action selector="getDataSend:" destination="bAx-YF-cqZ" eventType="touchUpInside" id="obg-u0-96o"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Search by Name or\and year" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ggf-nD-CGx">
+                                        <rect key="frame" x="50" y="8" width="242" height="39"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" restorationIdentifier="searchVC" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gjB-gk-ipZ">
+                                        <rect key="frame" x="20" y="177" width="151" height="34.333333333333343"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="filled" title="cancel"/>
+                                        <connections>
+                                            <action selector="dismiss:" destination="bAx-YF-cqZ" eventType="touchUpInside" id="qZl-xG-Drp"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="UD8-af-pBp" firstAttribute="top" secondItem="GA2-xb-rHc" secondAttribute="bottom" constant="10" id="0ff-Eq-yeh"/>
+                                    <constraint firstItem="gjB-gk-ipZ" firstAttribute="top" secondItem="GA2-xb-rHc" secondAttribute="bottom" constant="10" id="6lS-hf-YgW"/>
+                                    <constraint firstAttribute="trailing" secondItem="U94-Sf-8ok" secondAttribute="trailing" constant="10" id="7oC-9J-O8I"/>
+                                    <constraint firstItem="GA2-xb-rHc" firstAttribute="leading" secondItem="U94-Sf-8ok" secondAttribute="leading" id="AK2-7j-VJ6"/>
+                                    <constraint firstItem="GA2-xb-rHc" firstAttribute="trailing" secondItem="U94-Sf-8ok" secondAttribute="trailing" id="BNu-Yx-LUz"/>
+                                    <constraint firstItem="GA2-xb-rHc" firstAttribute="top" secondItem="U94-Sf-8ok" secondAttribute="bottom" constant="10" id="ME6-3f-lQc"/>
+                                    <constraint firstItem="U94-Sf-8ok" firstAttribute="top" secondItem="ggf-nD-CGx" secondAttribute="bottom" constant="10" id="Sda-4m-LfN"/>
+                                    <constraint firstItem="ggf-nD-CGx" firstAttribute="top" secondItem="kgY-hc-Vi9" secondAttribute="topMargin" id="WT1-9D-3b5"/>
+                                    <constraint firstAttribute="trailing" secondItem="ggf-nD-CGx" secondAttribute="trailing" constant="50" id="a4h-TG-Z9k"/>
+                                    <constraint firstItem="GA2-xb-rHc" firstAttribute="top" secondItem="kgY-hc-Vi9" secondAttribute="top" constant="117" id="aeG-39-gkr"/>
+                                    <constraint firstItem="UD8-af-pBp" firstAttribute="trailing" secondItem="GA2-xb-rHc" secondAttribute="trailing" constant="-10" id="bGj-NH-ZeH"/>
+                                    <constraint firstItem="GA2-xb-rHc" firstAttribute="top" secondItem="U94-Sf-8ok" secondAttribute="bottom" constant="10" id="djn-pf-35o"/>
+                                    <constraint firstItem="UD8-af-pBp" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="gjB-gk-ipZ" secondAttribute="trailing" constant="8" symbolic="YES" id="fTo-Js-GLq"/>
+                                    <constraint firstItem="gjB-gk-ipZ" firstAttribute="width" secondItem="UD8-af-pBp" secondAttribute="width" multiplier="1.07092" id="fgf-Ne-wFr"/>
+                                    <constraint firstItem="ggf-nD-CGx" firstAttribute="centerX" secondItem="kgY-hc-Vi9" secondAttribute="centerX" id="hq7-ly-NyR"/>
+                                    <constraint firstItem="UD8-af-pBp" firstAttribute="bottom" secondItem="gjB-gk-ipZ" secondAttribute="bottom" id="iEh-9u-Txn"/>
+                                    <constraint firstItem="U94-Sf-8ok" firstAttribute="leading" secondItem="kgY-hc-Vi9" secondAttribute="leading" constant="10" id="l6q-TY-Rni"/>
+                                    <constraint firstItem="gjB-gk-ipZ" firstAttribute="leading" secondItem="GA2-xb-rHc" secondAttribute="leading" constant="10" id="lOI-jm-D15"/>
+                                    <constraint firstItem="U94-Sf-8ok" firstAttribute="top" secondItem="ggf-nD-CGx" secondAttribute="bottom" constant="10" id="pj3-YB-3jT"/>
+                                    <constraint firstItem="UD8-af-pBp" firstAttribute="leading" secondItem="GA2-xb-rHc" secondAttribute="centerX" constant="10" id="qZZ-Bu-hC2"/>
+                                    <constraint firstItem="gjB-gk-ipZ" firstAttribute="height" secondItem="UD8-af-pBp" secondAttribute="height" id="vCA-HS-kKp"/>
+                                    <constraint firstItem="GA2-xb-rHc" firstAttribute="top" secondItem="U94-Sf-8ok" secondAttribute="bottom" constant="10" id="xhg-UB-F9N"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ros-1b-6BP"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="kgY-hc-Vi9" firstAttribute="centerX" secondItem="yXs-4L-DXq" secondAttribute="centerX" id="3o5-Pi-q2M"/>
+                            <constraint firstItem="kgY-hc-Vi9" firstAttribute="leading" secondItem="ros-1b-6BP" secondAttribute="leading" constant="43" id="WGN-DL-IIT"/>
+                            <constraint firstItem="ros-1b-6BP" firstAttribute="bottom" secondItem="kgY-hc-Vi9" secondAttribute="bottom" constant="307" id="WgN-2H-1GF"/>
+                            <constraint firstItem="kgY-hc-Vi9" firstAttribute="top" secondItem="ros-1b-6BP" secondAttribute="top" constant="305" id="lw9-en-OEn"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="nameSearched" destination="U94-Sf-8ok" id="kmU-pp-zUo"/>
+                        <outlet property="yearsSearched" destination="GA2-xb-rHc" id="JqC-eG-gn7"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HSo-Vf-K5q" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3503.2710280373831" y="2940.3887688984883"/>
+        </scene>
         <!--Sign In View Controller-->
         <scene sceneID="YPb-BJ-XcO">
             <objects>

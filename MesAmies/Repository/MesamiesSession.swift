@@ -25,8 +25,15 @@ protocol AlamofireSession {
     func requestFavoriteAll(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<Favorite>) -> Void)
     func uploadImage(multipartFromData: MultipartFormData, url: URL, method: HTTPMethod, callback: @escaping(AFDataResponse<UploadPhoto>)->Void)
     func requestAllLastMessages(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<Allmessages>) -> Void)
+    func requestAllYears(url: URL,method:HTTPMethod,parameters: Parameters,callback: @escaping (AFDataResponse<Getyears>) -> Void)
 }
 final class MesAmiesSession: AlamofireSession {
+    
+    func requestAllYears<T: Decodable>(url: URL, method: Alamofire.HTTPMethod, parameters: Alamofire.Parameters, callback: @escaping (DataResponse<T, AFError>) -> Void) {
+        AF.request(url, method: .post, parameters: parameters).responseDecodable { (response: DataResponse<T, AFError>) in
+            callback(response)
+        }
+    }
     
     func requestAllLastMessages<T: Decodable>(url: URL, method: HTTPMethod, parameters: Parameters, callback: @escaping (DataResponse<T, AFError>) -> Void) {
         AF.request(url, method: .post, parameters: parameters).responseDecodable { (response: DataResponse<T, AFError>) in

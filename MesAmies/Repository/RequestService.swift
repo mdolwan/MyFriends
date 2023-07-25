@@ -21,8 +21,9 @@ final class RequestService {
     static var  gettenStreet = [String]()
     static var  gettenStreetId = [Int]()
     static var  gettenLevel = [String]()
-    static var nameArray = [String]()
-    static var idArray = [String]()
+    static var  nameArray = [String]()
+    static var  idArray = [String]()
+    static var  getYears = [String]()
     static var  gettenFromId = [String]() // for allLastMessages
     static var  gettenToId = [String]() // for allLastMessages
 //    static var  gettenStudent = [String]()
@@ -297,7 +298,24 @@ final class RequestService {
             callback(.success(dataDecoded))
             }
         }
-    
+    func getAllYears(url: String, method: HTTPMethod, parameters: Parameters, callback: @escaping(Result<Getyears,RequestError>)-> Void){
+        let urlFull = URL(string: api + url)
+        session.requestAllYears(url: urlFull!, method: .post, parameters: parameters) { dataResponse in
+            guard let data = dataResponse.data else {
+                callback(.failure(.noData))
+                return
+            }
+            guard  dataResponse.response?.statusCode == 200 else {
+                callback(.failure(.invalidResponse))
+                return
+            }
+            guard let dataDecoded = try? JSONDecoder().decode(Getyears.self, from: data) else {
+                callback(.failure(.undecodableData))
+                return
+            }
+            callback(.success(dataDecoded))
+        }
+    }
     func getAllLastMessages(url: String, method: HTTPMethod, parameters: Parameters, callback: @escaping(Result<Allmessages,RequestError>)-> Void){
         let urlFull = URL(string: api + url)
         session.requestAllLastMessages(url: urlFull!, method: HTTPMethod.post, parameters: parameters){ dataResponse in

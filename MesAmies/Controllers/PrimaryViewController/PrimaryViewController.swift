@@ -9,18 +9,18 @@ import UIKit
 import Alamofire
 
 
-class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
-    
+class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, getData {
     var repository : RequestService = RequestService()
     let listEmptyLabel = UILabel()
     var page : Int = 0
     var level = String()
     var studentSearched : String = ""
     var year : String = ""
+    var name : String = ""
     var userId = UserDefaults.standard.integer(forKey: "id")
     var url : URL?
     let api = "getstudents.php"
-    var image = UIImage()
+  //  var image = UIImage()
     var finalIdArray = [Int]()
     var finalIdNameArray = [String]()
     var finalInfoArray = [String]()
@@ -39,7 +39,14 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         primaryTableView.dataSource = self
         primaryTableView.delegate = self
     }
+    func getDataNameLevel(Name: String, year: String) {
+        removeAllArray()
+        self.studentSearched = Name
+        self.year =  year
+        essentialSearch(pagining: false)
+    }
     
+
     @objc func playTapped(){
         let goTodetails = storyboard?.instantiateViewController(withIdentifier: "DetailsVC") as! DetailsUserViewController
         goTodetails.friendId = UserDefaults.standard.integer(forKey: "id")
@@ -193,8 +200,10 @@ extension PrimaryViewController{
         essentialSearch(pagining: false)
     }
     @objc func goToFavorite(){
-        let goToFavoriteVC = storyboard?.instantiateViewController(withIdentifier: "FavoriteVC") as! FavoriteViewController
-        self.navigationController?.pushViewController(goToFavoriteVC, animated: true)
+      
+        let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
+        let favoriteVC = storyBoard.instantiateViewController(withIdentifier: "FavoriteVC") as! FavoriteViewController
+        self.navigationController?.pushViewController(favoriteVC, animated: true)
     }
  
 }
@@ -213,29 +222,43 @@ extension PrimaryViewController{
         view.addSubview(floatButton)
     }
     @objc func searchStudet(){
-        var textField = UITextField()
-             let alert = UIAlertController(title: "Search For Name and\\or Year", message: nil, preferredStyle: .alert)
-             alert.addTextField { alertTextField in
-                 alertTextField.placeholder = "Enter Name"
-                 textField = alertTextField
-                 textField.translatesAutoresizingMaskIntoConstraints = false
-             }
-                 var textField2 = UITextField()
-                 alert.addTextField { alertTextField2 in
-                     alertTextField2.placeholder = "Enter Year"
-                     textField2 = alertTextField2
-                     textField2.translatesAutoresizingMaskIntoConstraints = false
-             }
-        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
-             let action = UIAlertAction(title: "OK", style: .default) { action in
-                 self.studentSearched = textField.text!
-                 self.year = textField2.text!
-                 self.removeAllArray()
-                 self.essentialSearch(pagining: false)
-             }
-             alert.addAction(cancelAction)
-             alert.addAction(action)
-            present(alert, animated: true, completion: nil)
+        
+        //
+        let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
+        let searchingVC = storyBoard.instantiateViewController(withIdentifier: "searchVC") as! SearchViewController
+        searchingVC.modalPresentationStyle = .overFullScreen
+        searchingVC.delegate = self
+        searchingVC.level = self.level
+        self.present(searchingVC, animated: true)
+        
+        //
+        
+//        var textField = UITextField()
+//             let alert = UIAlertController(title: "Search For Name and\\or Year", message: nil, preferredStyle: .alert)
+//             alert.addTextField { alertTextField in
+//                 alertTextField.placeholder = "Enter Name"
+//                 textField = alertTextField
+//                 textField.layer.cornerRadius = 9
+//                 textField.translatesAutoresizingMaskIntoConstraints = false
+//             }
+//                 var textField2 = UITextField()
+//                 alert.addTextField { alertTextField2 in
+//                     alertTextField2.placeholder = "Enter Year"
+//                     textField2 = alertTextField2
+//                     textField2.layer.cornerRadius = 9
+//                     textField2.translatesAutoresizingMaskIntoConstraints = false
+//             }
+//
+//        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
+//             let action = UIAlertAction(title: "OK", style: .default) { action in
+//                 self.studentSearched = textField.text!
+//                 self.year = textField2.text!
+//                 self.removeAllArray()
+//                 self.essentialSearch(pagining: false)
+//             }
+//             alert.addAction(cancelAction)
+//             alert.addAction(action)
+//            present(alert, animated: true, completion: nil)
         
     }
     private func removeAllArray(){
