@@ -139,7 +139,6 @@ extension PrimaryViewController{
         }
     }
 }
-
 // MARK: - Function for produce an array for initialate tableview
 extension PrimaryViewController{
     
