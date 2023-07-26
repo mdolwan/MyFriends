@@ -20,7 +20,6 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     var userId = UserDefaults.standard.integer(forKey: "id")
     var url : URL?
     let api = "getstudents.php"
-  //  var image = UIImage()
     var finalIdArray = [Int]()
     var finalIdNameArray = [String]()
     var finalInfoArray = [String]()
@@ -139,18 +138,6 @@ extension PrimaryViewController{
             return
         }
     }
-    
-    private func setColor(_ level : String)-> UIColor{
-        var color = UIColor.clear
-        if level == "إبتدائي" {
-            color = UIColor.red
-        }else if level == "إعدادي" {
-            color = UIColor.orange
-        }else if level == "ثانوي"{
-            color = UIColor.systemMint
-        }
-        return color
-    }
 }
 
 // MARK: - Function for produce an array for initialate tableview
@@ -189,7 +176,6 @@ extension PrimaryViewController{
             let favoriteButton = UIBarButtonItem(image: favoriteImage,  style: .plain, target: self, action: #selector(goToFavorite))
             navigatorbarButton.append(favoriteButton)
         }
-        //
         navigationItem.rightBarButtonItems = navigatorbarButton
     }
     @objc func getStudentObjt(){
@@ -222,44 +208,13 @@ extension PrimaryViewController{
         view.addSubview(floatButton)
     }
     @objc func searchStudet(){
-        
-        //
+
         let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
         let searchingVC = storyBoard.instantiateViewController(withIdentifier: "searchVC") as! SearchViewController
         searchingVC.modalPresentationStyle = .overFullScreen
         searchingVC.delegate = self
         searchingVC.level = self.level
         self.present(searchingVC, animated: true)
-        
-        //
-        
-//        var textField = UITextField()
-//             let alert = UIAlertController(title: "Search For Name and\\or Year", message: nil, preferredStyle: .alert)
-//             alert.addTextField { alertTextField in
-//                 alertTextField.placeholder = "Enter Name"
-//                 textField = alertTextField
-//                 textField.layer.cornerRadius = 9
-//                 textField.translatesAutoresizingMaskIntoConstraints = false
-//             }
-//                 var textField2 = UITextField()
-//                 alert.addTextField { alertTextField2 in
-//                     alertTextField2.placeholder = "Enter Year"
-//                     textField2 = alertTextField2
-//                     textField2.layer.cornerRadius = 9
-//                     textField2.translatesAutoresizingMaskIntoConstraints = false
-//             }
-//
-//        let cancelAction = UIAlertAction(title: "Cancel", style: .cancel)
-//             let action = UIAlertAction(title: "OK", style: .default) { action in
-//                 self.studentSearched = textField.text!
-//                 self.year = textField2.text!
-//                 self.removeAllArray()
-//                 self.essentialSearch(pagining: false)
-//             }
-//             alert.addAction(cancelAction)
-//             alert.addAction(action)
-//            present(alert, animated: true, completion: nil)
-        
     }
     private func removeAllArray(){
         finalIdArray.removeAll()

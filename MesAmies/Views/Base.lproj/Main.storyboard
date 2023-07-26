@@ -191,6 +191,7 @@
                     </view>
                     <connections>
                         <outlet property="nameSearched" destination="U94-Sf-8ok" id="kmU-pp-zUo"/>
+                        <outlet property="viewSearch" destination="kgY-hc-Vi9" id="i9p-QH-j2o"/>
                         <outlet property="yearsSearched" destination="GA2-xb-rHc" id="JqC-eG-gn7"/>
                     </connections>
                 </viewController>

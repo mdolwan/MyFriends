@@ -17,4 +17,16 @@ extension UIViewController
         }
         return tempArray
     }
+    
+    func setColor(_ level : String)-> UIColor{
+        var color = UIColor.clear
+        if level == "إبتدائي" {
+            color = UIColor.red
+        }else if level == "إعدادي" {
+            color = UIColor.orange
+        }else if level == "ثانوي"{
+            color = UIColor.systemMint
+        }
+        return color
+    }
 }

@@ -14,11 +14,13 @@ protocol getData {
 
 class SearchViewController: UIViewController, UIPickerViewDelegate, UIPickerViewDataSource, UITextFieldDelegate {
     
+    @IBOutlet weak var viewSearch: UIView!
+    @IBOutlet weak var yearsSearched: UITextField!
+    @IBOutlet weak var nameSearched: UITextField!
+    
     var yearPickerView = UIPickerView()
     var delegate: getData!
     var repository : RequestService = RequestService()
-    @IBOutlet weak var yearsSearched: UITextField!
-    @IBOutlet weak var nameSearched: UITextField!
     var lastPressedTextField: UITextField?
     var year =  ""
     var name = ""
@@ -29,6 +31,9 @@ class SearchViewController: UIViewController, UIPickerViewDelegate, UIPickerView
     var currentIndex = 0
     override func viewDidLoad() {
         super.viewDidLoad()
+        viewSearch.backgroundColor = setColor(level)
+        viewSearch.layer.cornerRadius = 35
+        viewSearch.layer.masksToBounds = true
         yearPickerView.delegate = self
         yearPickerView.dataSource = self
         yearsSearched.delegate = self
