@@ -11,10 +11,24 @@ $level = $_POST['level'];
 
 
 $json_array = array();
-$sql="select distinct(year) as years from recordedSchools
-      where schoolid in
-      (select recordedSchools.schoolid from recordedSchools, schools
-       where schools.id = recordedSchools.schoolid and schools.level = '$level' and recordedSchools.userid = '$userid') order by year";
+//$sql="select distinct(year) as years from recordedSchools
+//      where schoolid in
+//      (select recordedSchools.schoolid from recordedSchools, schools
+//       where schools.id = recordedSchools.schoolid and schools.level = '$level' and recordedSchools.userid = '$userid') order by year";
+$sql= "SELECT DISTINCT rs.year AS years
+FROM recordedSchools rs
+JOIN schools s ON s.id = rs.schoolid
+WHERE s.level = '$level'
+  AND rs.userid <> '$userid'
+  AND EXISTS (
+    SELECT 1
+    FROM recordedSchools rs_inner
+    WHERE rs_inner.userid <> '$userid'
+      AND rs_inner.schoolid = rs.schoolid
+      AND rs_inner.year = rs.year
+  )
+ORDER BY rs.year";
+
 $result = $conn->query($sql);
  if ($result->num_rows > 0) {
      $json_array = array();
@@ -25,7 +39,7 @@ $result = $conn->query($sql);
      }
    } else {
         $json_array = array();
-       $years = "";
+       $years = "No result";
        $getData = array( "year" => $years);
        array_push($json_array, $getData);
     }
