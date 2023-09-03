@@ -9,6 +9,7 @@ $userid = $_POST['userid'];
 //$level = 'إعدادي';
 //$userid = 2;
 
+
       $sql = "SELECT id, school FROM schools where street = '$street' AND level = '$level'
        AND NOT id in (select schoolid from recordedSchools where userid = '$userid') ";
        $result = $conn->query($sql);
