@@ -21,7 +21,6 @@
 		F67506452850FAF70069C5B6 /* CountLevel.json in Resources */ = {isa = PBXBuildFile; fileRef = F67506442850FAF70069C5B6 /* CountLevel.json */; };
 		F67506482850FCAE0069C5B6 /* SendMessageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67506472850FCAE0069C5B6 /* SendMessageTests.swift */; };
 		F675064A2850FCEC0069C5B6 /* Message.json in Resources */ = {isa = PBXBuildFile; fileRef = F67506492850FCEC0069C5B6 /* Message.json */; };
-		F67609622827C7D6004DC9AF /* SignUpViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67609612827C7D6004DC9AF /* SignUpViewController.swift */; };
 		F67704CA28F2DB3200A0EDC0 /* UploadPhotoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67704C928F2DB3200A0EDC0 /* UploadPhotoTests.swift */; };
 		F67704CC28F2E13B00A0EDC0 /* uploadPhoto.json in Resources */ = {isa = PBXBuildFile; fileRef = F67704CB28F2E13B00A0EDC0 /* uploadPhoto.json */; };
 		F67778FF2829B09300AEAC5E /* MesamiesSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = F67778FE2829B09300AEAC5E /* MesamiesSession.swift */; };
@@ -128,7 +127,6 @@
 		F67506442850FAF70069C5B6 /* CountLevel.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CountLevel.json; sourceTree = "<group>"; };
 		F67506472850FCAE0069C5B6 /* SendMessageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SendMessageTests.swift; sourceTree = "<group>"; };
 		F67506492850FCEC0069C5B6 /* Message.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Message.json; sourceTree = "<group>"; };
-		F67609612827C7D6004DC9AF /* SignUpViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewController.swift; sourceTree = "<group>"; };
 		F67704C928F2DB3200A0EDC0 /* UploadPhotoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UploadPhotoTests.swift; sourceTree = "<group>"; };
 		F67704CB28F2E13B00A0EDC0 /* uploadPhoto.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = uploadPhoto.json; sourceTree = "<group>"; };
 		F67778FE2829B09300AEAC5E /* MesamiesSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MesamiesSession.swift; sourceTree = "<group>"; };
@@ -537,7 +535,6 @@
 				F6C605ED283FDA3D00FA48AE /* Massenger */,
 				F69B4385283D458B00B2D25F /* PrimaryViewController */,
 				F6D5910A281C1B1700F32F59 /* SignInViewController.swift */,
-				F67609612827C7D6004DC9AF /* SignUpViewController.swift */,
 				F69A67C92829208F00439DD6 /* SettingViewController.swift */,
 				F6C62712291185DA00C78210 /* AddSchoolsViewController.swift */,
 				F65B23AE292D09F10057229B /* DetailsUserViewController.swift */,
@@ -847,7 +844,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F67609622827C7D6004DC9AF /* SignUpViewController.swift in Sources */,
 				F6DF480C2A85640F000776A0 /* MainViewController.swift in Sources */,
 				F694659F28500AE400EB61CB /* NewSchool.swift in Sources */,
 				F672065A28E3206D00C125B2 /* AlertControllerStruct.swift in Sources */,
