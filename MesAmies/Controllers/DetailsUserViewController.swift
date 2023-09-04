@@ -10,6 +10,7 @@ import Alamofire
 
 class DetailsUserViewController: UIViewController {
     
+    @IBOutlet weak var sideMenuBtn: UIBarButtonItem!
     @IBOutlet weak var friendButton: UIButton!
     @IBOutlet weak var userBanner: UIImageView!
     @IBOutlet weak var profilePhoto: UIImageView!
@@ -27,6 +28,12 @@ class DetailsUserViewController: UIViewController {
     var repository : RequestService = RequestService()
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Menu Button Tint Color
+        navigationController?.navigationBar.tintColor = .white
+        sideMenuBtn.target = revealViewController()
+        sideMenuBtn.action = #selector(revealViewController()?.revealSideMenu)
+        sideMenuBtn.tintColor = .white
+        // End Setting Menu Button Bar
         setFavorite("toKnow")
         labelFadiIn()
         settingController()
@@ -116,6 +123,7 @@ extension DetailsUserViewController{
     func settingController(){
         if friendId ==  UserDefaults.standard.integer(forKey: "id"){
             friendButton.isHidden = true
+            addButtonToNavigation()
             DispatchQueue.main.async { [self] in
                 self.navigationItem.title = UserDefaults.standard.string(forKey: "pseudo")!
             }
@@ -130,6 +138,9 @@ extension DetailsUserViewController{
 
 extension DetailsUserViewController{
     func setFavorite(_ action: String){
+        if friendId == nil {
+            friendId = UserDefaults.standard.integer(forKey: "id")
+        }
         let api = "favorite.php"
         let parameters: Parameters = [
             "myId": UserDefaults.standard.integer(forKey: "id"),
@@ -181,5 +192,23 @@ extension DetailsUserViewController{
         fadingLabel.layer.masksToBounds = true
         UIView.animate(withDuration: 4.0, animations: { () -> Void in self.fadingLabel.alpha = 0.0
         })
+    }
+}
+
+extension DetailsUserViewController {
+    func addButtonToNavigation(){
+        let add = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(addTapped))
+        add.tintColor = .white
+        navigationItem.rightBarButtonItems = [add]
+        if UserDefaults.standard.integer(forKey: "NoSchool") > 5 {
+            self.navigationItem.rightBarButtonItem!.isEnabled = false
+        }
+    }
+    
+    @objc func addTapped(){
+        let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
+        let settingVC = storyBoard.instantiateViewController(withIdentifier: "addschools") as! AddSchoolsViewController
+        settingVC.modalPresentationStyle = .overFullScreen
+        self.present(settingVC, animated: true)
     }
 }

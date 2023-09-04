@@ -120,7 +120,7 @@ extension SignInViewController {
       
         if isSighned(){
             let storyboard = UIStoryboard(name: "Main", bundle: nil)
-            let mainTabBarController = storyboard.instantiateViewController(identifier: "MainTabBarController")
+            let mainTabBarController = storyboard.instantiateViewController(identifier: "MainVC")
             (UIApplication.shared.connectedScenes.first?.delegate as? SceneDelegate)?.changeRootViewController(mainTabBarController)
         } else {
             let storyboard = UIStoryboard(name: "Main", bundle: nil)

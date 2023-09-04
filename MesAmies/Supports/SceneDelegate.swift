@@ -10,7 +10,8 @@ import UIKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
-    var vc = MenuViewConroller()
+   // var vc = MenuViewConroller()
+    var vc = MainViewController()
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
         // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
@@ -24,7 +25,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if UserDefaults.standard.bool(forKey: "username") != false {
                 // instantiate the main tab bar controller and set it as root view controller
                 // using the storyboard identifier we set earlier
-                let mainTabBarController = storyboard.instantiateViewController(identifier: "MainTabBarController")
+                let mainTabBarController = storyboard.instantiateViewController(identifier: "MainVC")
                 window?.rootViewController = mainTabBarController
             } else {
                 // if user isn't logged in

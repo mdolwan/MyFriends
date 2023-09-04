@@ -10,6 +10,7 @@ import Alamofire
 
 class FavoriteViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
+    @IBOutlet weak var sideMenuBtn: UIBarButtonItem!
     @IBOutlet weak var favoriteTableView : UITableView!
     var repository : RequestService = RequestService()
     let listEmptyLabel = UILabel()
@@ -23,6 +24,12 @@ class FavoriteViewController: UIViewController, UITableViewDelegate, UITableView
         favoriteTableView.delegate = self
         favoriteTableView.dataSource = self
         favoriteTableView.register(UINib(nibName: "FavoriteTableViewCell", bundle: nil), forCellReuseIdentifier: "CellFavorite")
+        // Menu Button Tint Color
+        navigationController?.navigationBar.tintColor = .white
+        sideMenuBtn.target = revealViewController()
+        sideMenuBtn.action = #selector(revealViewController()?.revealSideMenu)
+        sideMenuBtn.tintColor = .white
+        // End Setting Menu Button Bar
     }
     override func viewWillAppear(_ animated: Bool) {
            super.viewWillAppear(animated)

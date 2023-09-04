@@ -11,6 +11,7 @@ import Alamofire
 class ListMessagesViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
    
     
+    @IBOutlet weak var sideMenuBtn: UIBarButtonItem!
     @IBOutlet weak var lastAllMessageTableView: UITableView!
     var repository : RequestService = RequestService()
     let listEmptyLabel = UILabel()
@@ -24,6 +25,12 @@ class ListMessagesViewController: UIViewController, UITableViewDelegate, UITable
         lastAllMessageTableView.delegate = self
         lastAllMessageTableView.dataSource = self
         lastAllMessageTableView.register(UINib(nibName: "ListMessangerTableViewCell", bundle: nil), forCellReuseIdentifier: "CellAllMessages")
+        // Menu Button Tint Color
+        navigationController?.navigationBar.tintColor = .white
+        sideMenuBtn.target = revealViewController()
+        sideMenuBtn.action = #selector(revealViewController()?.revealSideMenu)
+        sideMenuBtn.tintColor = .white
+        // End Setting Menu Button Bar
     }
     override func viewWillAppear(_ animated: Bool) {
            super.viewWillAppear(animated)

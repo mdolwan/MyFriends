@@ -43,7 +43,6 @@
 		F694A6DD284FEDE100BE1E4D /* NewSchoolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F694A6DC284FEDE100BE1E4D /* NewSchoolTests.swift */; };
 		F694A6E3284FEE2100BE1E4D /* NewSchool.json in Resources */ = {isa = PBXBuildFile; fileRef = F694A6E2284FEE2100BE1E4D /* NewSchool.json */; };
 		F69A67CA2829208F00439DD6 /* SettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F69A67C92829208F00439DD6 /* SettingViewController.swift */; };
-		F69B4388283D45FF00B2D25F /* PrimaryStudentTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F69B4387283D45FF00B2D25F /* PrimaryStudentTableViewCell.swift */; };
 		F6A1D80D28EF0E2100C1BEB9 /* uploadPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A1D80C28EF0E2100C1BEB9 /* uploadPhoto.swift */; };
 		F6B7E22329A2023600C9E50A /* Favorite.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6B7E22229A2023600C9E50A /* Favorite.swift */; };
 		F6B9DFF72850922700DB44A2 /* SignUpTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6B9DFF62850922700DB44A2 /* SignUpTests.swift */; };
@@ -58,7 +57,6 @@
 		F6BC4F1F29A2870500367276 /* FavoriteTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6BC4F1D29A2870500367276 /* FavoriteTableViewCell.xib */; };
 		F6BDC9AA2970546A000EC739 /* NoSchool.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BDC9A92970546A000EC739 /* NoSchool.swift */; };
 		F6BDFF6B29950F5A00CF4F32 /* MessangerVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BDFF6A29950F5A00CF4F32 /* MessangerVC.swift */; };
-		F6BF45EE2845630F00BA67DB /* MenuViewConroller.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6BF45ED2845630F00BA67DB /* MenuViewConroller.swift */; };
 		F6C28E3D28EB43550076BA9E /* Image+.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6C28E3C28EB43550076BA9E /* Image+.swift */; };
 		F6C605EF283FDA5300FA48AE /* MessengerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6C605EE283FDA5300FA48AE /* MessengerViewController.swift */; };
 		F6C62713291185DA00C78210 /* AddSchoolsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6C62712291185DA00C78210 /* AddSchoolsViewController.swift */; };
@@ -79,11 +77,18 @@
 		F6D59121281C1B1900F32F59 /* RequestServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6D59120281C1B1900F32F59 /* RequestServiceTests.swift */; };
 		F6D5912B281C1B1900F32F59 /* MesAmiesUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6D5912A281C1B1900F32F59 /* MesAmiesUITests.swift */; };
 		F6D5912D281C1B1900F32F59 /* MesAmiesUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6D5912C281C1B1900F32F59 /* MesAmiesUITestsLaunchTests.swift */; };
+		F6DF480C2A85640F000776A0 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6DF480B2A85640F000776A0 /* MainViewController.swift */; };
+		F6DF480F2A856452000776A0 /* SideMenuModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6DF480E2A856452000776A0 /* SideMenuModel.swift */; };
+		F6DF48112A85648D000776A0 /* SideMenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6DF48102A85648D000776A0 /* SideMenuViewController.swift */; };
+		F6DF48152A8564DC000776A0 /* SideMenuCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6DF48132A8564DC000776A0 /* SideMenuCell.swift */; };
+		F6DF48162A8564DC000776A0 /* SideMenuCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6DF48142A8564DC000776A0 /* SideMenuCell.xib */; };
 		F6E5F5CF282AFBE60089504D /* Reponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E5F5CE282AFBE60089504D /* Reponse.swift */; };
 		F6E5F5D1282AFC0B0089504D /* School.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E5F5D0282AFC0B0089504D /* School.swift */; };
 		F6E5F5D3282AFC2F0089504D /* RequestError.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E5F5D2282AFC2F0089504D /* RequestError.swift */; };
 		F6E5F5D5282AFC520089504D /* SignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E5F5D4282AFC520089504D /* SignIn.swift */; };
 		F6E5F5D7282AFC7E0089504D /* SignUp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E5F5D6282AFC7E0089504D /* SignUp.swift */; };
+		F6E94A572A8AB9B7003F192C /* PrimaryTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6E94A552A8AB9B7003F192C /* PrimaryTableViewCell.swift */; };
+		F6E94A582A8AB9B7003F192C /* PrimaryTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = F6E94A562A8AB9B7003F192C /* PrimaryTableViewCell.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -145,7 +150,6 @@
 		F694A6DC284FEDE100BE1E4D /* NewSchoolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewSchoolTests.swift; sourceTree = "<group>"; };
 		F694A6E2284FEE2100BE1E4D /* NewSchool.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = NewSchool.json; sourceTree = "<group>"; };
 		F69A67C92829208F00439DD6 /* SettingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingViewController.swift; sourceTree = "<group>"; };
-		F69B4387283D45FF00B2D25F /* PrimaryStudentTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryStudentTableViewCell.swift; sourceTree = "<group>"; };
 		F6A1D80C28EF0E2100C1BEB9 /* uploadPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = uploadPhoto.swift; sourceTree = "<group>"; };
 		F6B7E22229A2023600C9E50A /* Favorite.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Favorite.swift; sourceTree = "<group>"; };
 		F6B9DFF62850922700DB44A2 /* SignUpTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpTests.swift; sourceTree = "<group>"; };
@@ -160,7 +164,6 @@
 		F6BC4F1D29A2870500367276 /* FavoriteTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = FavoriteTableViewCell.xib; sourceTree = "<group>"; };
 		F6BDC9A92970546A000EC739 /* NoSchool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoSchool.swift; sourceTree = "<group>"; };
 		F6BDFF6A29950F5A00CF4F32 /* MessangerVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessangerVC.swift; sourceTree = "<group>"; };
-		F6BF45ED2845630F00BA67DB /* MenuViewConroller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViewConroller.swift; sourceTree = "<group>"; };
 		F6C28E3C28EB43550076BA9E /* Image+.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Image+.swift"; sourceTree = "<group>"; };
 		F6C605EE283FDA5300FA48AE /* MessengerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessengerViewController.swift; sourceTree = "<group>"; };
 		F6C62712291185DA00C78210 /* AddSchoolsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSchoolsViewController.swift; sourceTree = "<group>"; };
@@ -185,11 +188,18 @@
 		F6D59126281C1B1900F32F59 /* MesAmiesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MesAmiesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F6D5912A281C1B1900F32F59 /* MesAmiesUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MesAmiesUITests.swift; sourceTree = "<group>"; };
 		F6D5912C281C1B1900F32F59 /* MesAmiesUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MesAmiesUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		F6DF480B2A85640F000776A0 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		F6DF480E2A856452000776A0 /* SideMenuModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuModel.swift; sourceTree = "<group>"; };
+		F6DF48102A85648D000776A0 /* SideMenuViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuViewController.swift; sourceTree = "<group>"; };
+		F6DF48132A8564DC000776A0 /* SideMenuCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideMenuCell.swift; sourceTree = "<group>"; };
+		F6DF48142A8564DC000776A0 /* SideMenuCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = SideMenuCell.xib; sourceTree = "<group>"; };
 		F6E5F5CE282AFBE60089504D /* Reponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reponse.swift; sourceTree = "<group>"; };
 		F6E5F5D0282AFC0B0089504D /* School.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = School.swift; sourceTree = "<group>"; };
 		F6E5F5D2282AFC2F0089504D /* RequestError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestError.swift; sourceTree = "<group>"; };
 		F6E5F5D4282AFC520089504D /* SignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignIn.swift; sourceTree = "<group>"; };
 		F6E5F5D6282AFC7E0089504D /* SignUp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUp.swift; sourceTree = "<group>"; };
+		F6E94A552A8AB9B7003F192C /* PrimaryTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrimaryTableViewCell.swift; sourceTree = "<group>"; };
+		F6E94A562A8AB9B7003F192C /* PrimaryTableViewCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = PrimaryTableViewCell.xib; sourceTree = "<group>"; };
 		FEACD3CEEEF224283794A055 /* Pods-MesAmiesTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MesAmiesTests.release.xcconfig"; path = "Target Support Files/Pods-MesAmiesTests/Pods-MesAmiesTests.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -347,7 +357,8 @@
 		F69B4386283D45AA00B2D25F /* Cells */ = {
 			isa = PBXGroup;
 			children = (
-				F69B4387283D45FF00B2D25F /* PrimaryStudentTableViewCell.swift */,
+				F6E94A552A8AB9B7003F192C /* PrimaryTableViewCell.swift */,
+				F6E94A562A8AB9B7003F192C /* PrimaryTableViewCell.xib */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -520,6 +531,7 @@
 		F6D5913B281C1C5E00F32F59 /* Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				F6DF480D2A856423000776A0 /* SideMenu */,
 				F67C15292A6982F6007F9539 /* ListMessages */,
 				F6BC4F1A29A2863D00367276 /* FavoriteViewController */,
 				F6C605ED283FDA3D00FA48AE /* Massenger */,
@@ -527,9 +539,9 @@
 				F6D5910A281C1B1700F32F59 /* SignInViewController.swift */,
 				F67609612827C7D6004DC9AF /* SignUpViewController.swift */,
 				F69A67C92829208F00439DD6 /* SettingViewController.swift */,
-				F6BF45ED2845630F00BA67DB /* MenuViewConroller.swift */,
 				F6C62712291185DA00C78210 /* AddSchoolsViewController.swift */,
 				F65B23AE292D09F10057229B /* DetailsUserViewController.swift */,
+				F6DF480B2A85640F000776A0 /* MainViewController.swift */,
 			);
 			path = Controllers;
 			sourceTree = "<group>";
@@ -560,6 +572,25 @@
 				F6D5910F281C1B1700F32F59 /* MesAmies.xcdatamodeld */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		F6DF480D2A856423000776A0 /* SideMenu */ = {
+			isa = PBXGroup;
+			children = (
+				F6DF48122A856498000776A0 /* Cell */,
+				F6DF480E2A856452000776A0 /* SideMenuModel.swift */,
+				F6DF48102A85648D000776A0 /* SideMenuViewController.swift */,
+			);
+			path = SideMenu;
+			sourceTree = "<group>";
+		};
+		F6DF48122A856498000776A0 /* Cell */ = {
+			isa = PBXGroup;
+			children = (
+				F6DF48132A8564DC000776A0 /* SideMenuCell.swift */,
+				F6DF48142A8564DC000776A0 /* SideMenuCell.xib */,
+			);
+			path = Cell;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -671,9 +702,11 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F6E94A582A8AB9B7003F192C /* PrimaryTableViewCell.xib in Resources */,
 				F6C8DAB22849DF6100BC2AD2 /* SenderTableViewCell.xib in Resources */,
 				F67C15302A698466007F9539 /* ListMessangerTableViewCell.xib in Resources */,
 				F6D59116281C1B1900F32F59 /* LaunchScreen.storyboard in Resources */,
+				F6DF48162A8564DC000776A0 /* SideMenuCell.xib in Resources */,
 				F6D59113281C1B1900F32F59 /* Assets.xcassets in Resources */,
 				F6C8DAB62849DF7600BC2AD2 /* RecieverTableViewCell.xib in Resources */,
 				F6D5910E281C1B1700F32F59 /* Main.storyboard in Resources */,
@@ -815,7 +848,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F67609622827C7D6004DC9AF /* SignUpViewController.swift in Sources */,
-				F6BF45EE2845630F00BA67DB /* MenuViewConroller.swift in Sources */,
+				F6DF480C2A85640F000776A0 /* MainViewController.swift in Sources */,
 				F694659F28500AE400EB61CB /* NewSchool.swift in Sources */,
 				F672065A28E3206D00C125B2 /* AlertControllerStruct.swift in Sources */,
 				F67C152B2A69832C007F9539 /* ListMessagesViewController.swift in Sources */,
@@ -827,17 +860,20 @@
 				F6C28E3D28EB43550076BA9E /* Image+.swift in Sources */,
 				F6BC2FDB284647340078B526 /* Message.swift in Sources */,
 				F65B23AF292D09F10057229B /* DetailsUserViewController.swift in Sources */,
-				F69B4388283D45FF00B2D25F /* PrimaryStudentTableViewCell.swift in Sources */,
 				F6E5F5CF282AFBE60089504D /* Reponse.swift in Sources */,
+				F6DF48112A85648D000776A0 /* SideMenuViewController.swift in Sources */,
 				F614E70F2A6F107E00A343F8 /* SearchViewController.swift in Sources */,
 				F6D59111281C1B1700F32F59 /* MesAmies.xcdatamodeld in Sources */,
 				F68F29E02A70342C00EAB4CA /* getYears.swift in Sources */,
 				F6B7E22329A2023600C9E50A /* Favorite.swift in Sources */,
+				F6DF48152A8564DC000776A0 /* SideMenuCell.swift in Sources */,
 				F6BDFF6B29950F5A00CF4F32 /* MessangerVC.swift in Sources */,
 				F6D59107281C1B1700F32F59 /* AppDelegate.swift in Sources */,
 				F6BDC9AA2970546A000EC739 /* NoSchool.swift in Sources */,
 				F6BC4F1E29A2870500367276 /* FavoriteTableViewCell.swift in Sources */,
 				F6E5F5D1282AFC0B0089504D /* School.swift in Sources */,
+				F6DF480F2A856452000776A0 /* SideMenuModel.swift in Sources */,
+				F6E94A572A8AB9B7003F192C /* PrimaryTableViewCell.swift in Sources */,
 				F6C8DAB52849DF7600BC2AD2 /* RecieverTableViewCell.swift in Sources */,
 				F6BC0E1928369508008519C1 /* Level.swift in Sources */,
 				F6C605EF283FDA5300FA48AE /* MessengerViewController.swift in Sources */,
@@ -1055,9 +1091,8 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1088,9 +1123,8 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.2;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

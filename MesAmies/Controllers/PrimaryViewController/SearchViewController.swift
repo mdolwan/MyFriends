@@ -31,13 +31,14 @@ class SearchViewController: UIViewController, UIPickerViewDelegate, UIPickerView
     var currentIndex = 0
     override func viewDidLoad() {
         super.viewDidLoad()
-        viewSearch.backgroundColor = setColor(level)
+        viewSearch.backgroundColor = #colorLiteral(red: 0.9998392463, green: 0.1795342863, blue: 0.3342918754, alpha: 1)
         viewSearch.layer.cornerRadius = 35
         viewSearch.layer.masksToBounds = true
         yearPickerView.delegate = self
         yearPickerView.dataSource = self
         yearsSearched.delegate = self
         yearsSearched.inputView = yearPickerView
+
         let parameters: Parameters = [
             "userId": UserDefaults.standard.integer(forKey: "id"),
             "level": level

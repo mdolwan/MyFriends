@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21679"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="150" id="KGk-i7-Jjw" customClass="PrimaryTableViewCell" customModule="MesAmies" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="392" height="150"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="392" height="150"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="right" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xFj-pR-AG3" userLabel="schools">
+                        <rect key="frame" x="116" y="5" width="266" height="140"/>
+                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="FuL-bN-OuA">
+                        <rect key="frame" x="10" y="5" width="100" height="100"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="100" id="1Jm-bo-VI9"/>
+                            <constraint firstAttribute="width" constant="100" id="nOJ-wO-xsR"/>
+                        </constraints>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="Label" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="dep-e6-XHx" userLabel="name">
+                        <rect key="frame" x="10" y="105" width="101" height="35"/>
+                        <constraints>
+                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="35" id="sKE-sR-GEZ"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="xFj-pR-AG3" firstAttribute="leading" secondItem="FuL-bN-OuA" secondAttribute="trailing" constant="6" id="0IC-lL-33g"/>
+                    <constraint firstItem="FuL-bN-OuA" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="2EF-nU-jMm"/>
+                    <constraint firstAttribute="trailing" secondItem="xFj-pR-AG3" secondAttribute="trailing" constant="10" id="DXW-43-wq3"/>
+                    <constraint firstItem="xFj-pR-AG3" firstAttribute="leading" secondItem="dep-e6-XHx" secondAttribute="trailing" constant="5" id="Uh2-g8-wah"/>
+                    <constraint firstItem="xFj-pR-AG3" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="YhE-j2-vwd"/>
+                    <constraint firstItem="xFj-pR-AG3" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="bmk-S2-s0j"/>
+                    <constraint firstItem="FuL-bN-OuA" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="fpS-Cl-9sv"/>
+                    <constraint firstItem="dep-e6-XHx" firstAttribute="top" secondItem="FuL-bN-OuA" secondAttribute="bottom" id="hWA-4g-8l9"/>
+                    <constraint firstAttribute="bottom" secondItem="dep-e6-XHx" secondAttribute="bottom" constant="10" id="jyN-Qz-KSc"/>
+                    <constraint firstAttribute="bottom" secondItem="dep-e6-XHx" secondAttribute="bottom" constant="10" id="okj-XM-rUV"/>
+                    <constraint firstAttribute="bottom" secondItem="xFj-pR-AG3" secondAttribute="bottom" constant="5" id="wjc-1C-GAF"/>
+                    <constraint firstItem="dep-e6-XHx" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="xgy-WJ-C9V"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="allSchoolsOfStudent" destination="xFj-pR-AG3" id="3I9-oI-Oes"/>
+                <outlet property="photoProfile" destination="FuL-bN-OuA" id="SKj-61-q22"/>
+                <outlet property="studentPrimaryNameLabel" destination="dep-e6-XHx" id="H4m-Sb-djV"/>
+            </connections>
+            <point key="canvasLocation" x="7.6335877862595414" y="100"/>
+        </tableViewCell>
+    </objects>
+</document>

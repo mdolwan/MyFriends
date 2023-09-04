@@ -10,6 +10,7 @@ import Alamofire
 
 class MessengerViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
+
     var repository : RequestService = RequestService()
     var timer : Timer?
     let listEmptyLabel = UILabel()
@@ -24,6 +25,8 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
     let apiMessanger = "getAllMessages.php"
     private var lastContentOffset: CGFloat = 0
     @IBOutlet weak var stackMessageTextField: UIStackView!
+
+    @IBOutlet weak var goToListMessenger: UIBarButtonItem!
     @IBOutlet weak var messangerTableView: UITableView!
     @IBOutlet weak var messageTextField: UITextView!
     @IBOutlet weak var sendButton: UIButton!
@@ -34,6 +37,8 @@ class MessengerViewController: UIViewController, UITableViewDelegate, UITableVie
         super.viewDidLoad()
        // createFloatButton()
         addSendButton()
+        goToListMessenger.tintColor = .white
+        navigationController?.navigationBar.tintColor = .white
         messangerTableView.delegate = self
         messangerTableView.dataSource = self
         messangerTableView.separatorStyle = .none

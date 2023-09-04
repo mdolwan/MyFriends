@@ -11,9 +11,10 @@ import Alamofire
 
 class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, getData {
     var repository : RequestService = RequestService()
+    
     let listEmptyLabel = UILabel()
     var page : Int = 0
-    var level = String()
+    var level : String = ""
     var studentSearched : String = ""
     var year : String = ""
     var name : String = ""
@@ -23,21 +24,41 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     var finalIdArray = [Int]()
     var finalIdNameArray = [String]()
     var finalInfoArray = [String]()
-   
+    // Variable for Menu Button
+    var myView = UIView()
+    var click : Int = 0
+    
+    @IBOutlet weak var levelSelectButton: UIBarButtonItem!
+    @IBOutlet var sideMenuBtn: UIBarButtonItem!
     @IBOutlet weak var floatButton: UIButton!
     @IBOutlet weak var primaryTableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        //
+        //levelSelectButton.menu = demoMenu
+        // Setting Menu Button Bar
+        // Menu Button Tint Color
+        navigationController?.navigationBar.tintColor = .white
+        sideMenuBtn.target = revealViewController()
+        sideMenuBtn.action = #selector(revealViewController()?.revealSideMenu)
+        // End Setting Menu Button Bar
         self.navigationItem.title = level
-        UINavigationBar.appearance().backgroundColor = setColor(level) 
-        UIBarButtonItem.appearance().tintColor = UIColor.black
-        addButtonToNavigation(compte: true, refresh: true, favorite: true)
-        createFloatButton()
+        UINavigationBar.appearance().backgroundColor = #colorLiteral(red: 0.9998392463, green: 0.1795342863, blue: 0.3342918754, alpha: 1)
+        UIBarButtonItem.appearance().tintColor = UIColor.white
+        addButtonToNavigation()
         // MARK: - Get All Students
         essentialSearch(pagining: false)
         primaryTableView.dataSource = self
         primaryTableView.delegate = self
+        primaryTableView.rowHeight = UITableView.automaticDimension;
+        primaryTableView.estimatedRowHeight = 270.0; // set to whatever your "average" cell height is
+        primaryTableView.register(UINib(nibName: "PrimaryTableViewCell", bundle: nil), forCellReuseIdentifier: "CellPrimary")
     }
+   
+    @IBAction func displayMenu(_ sender: UIBarButtonItem) {
+        displayMenu()
+    }
+    
     func getDataNameLevel(Name: String, year: String) {
         removeAllArray()
         self.studentSearched = Name
@@ -51,9 +72,6 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         goTodetails.friendId = UserDefaults.standard.integer(forKey: "id")
         self.navigationController?.pushViewController(goTodetails, animated: true)
     }
-    @IBAction func goBack(_ sender: UIBarButtonItem) {
-        self.dismiss(animated: true, completion: nil)
-    }
     // MARK: - Navigation
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return finalIdArray.count
@@ -64,7 +82,7 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        guard let cell = tableView.dequeueReusableCell(withIdentifier: "cellOfPrimaryStudent", for: indexPath) as? PrimaryStudentTableViewCell else {
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: "CellPrimary", for: indexPath) as? PrimaryTableViewCell else {
             return UITableViewCell()
         }
         let studentName = finalIdNameArray[indexPath.row]
@@ -79,6 +97,7 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     }
 
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        //return UITableView.automaticDimension
         return 150
     }
 
@@ -158,24 +177,51 @@ extension PrimaryViewController{
 }
 
 extension PrimaryViewController{
-    func addButtonToNavigation(compte:Bool, refresh: Bool, favorite: Bool ){
+    func addButtonToNavigation(){
         var navigatorbarButton :[UIBarButtonItem] = [UIBarButtonItem]()
-        if compte{
-            let compteImage = UIImage(named: "myCompte")!
-            let compteButton = UIBarButtonItem(image: compteImage,  style: .plain, target: self, action: #selector(playTapped))
-            navigatorbarButton.append(compteButton)
-        }
-        if refresh{
             let refreshImage = UIImage(named: "refresh")!
             let refreshButton = UIBarButtonItem(image: refreshImage,  style: .plain, target: self, action: #selector(getStudentObjt))
-            navigatorbarButton.append(refreshButton)
-        }
-        if favorite{
-            let favoriteImage = UIImage(named: "favorite")!
-            let favoriteButton = UIBarButtonItem(image: favoriteImage,  style: .plain, target: self, action: #selector(goToFavorite))
-            navigatorbarButton.append(favoriteButton)
-        }
+        //levelSelectButton
+        refreshButton.tintColor = .white
+        levelSelectButton.tintColor = .white
+        navigatorbarButton.append(self.levelSelectButton)
+        //navigatorbarButton.append(self.sideMenuBtn)
+        navigatorbarButton.append(refreshButton)
+        //levelSelectButton
         navigationItem.rightBarButtonItems = navigatorbarButton
+        
+        // Add Floating Button
+        let floatButton = UIButton()
+        floatButton.frame = CGRect(x: self.view.frame.width - 80, y: self.view.frame.height - 180, width: 60, height: 60)
+
+        let image = UIImage(named: "search")
+        floatButton.setBackgroundImage(image, for:  .normal)
+        floatButton.contentMode = .scaleAspectFit
+        floatButton.clipsToBounds = true
+        floatButton.layer.cornerRadius = 0.5 * floatButton.bounds.size.width
+        floatButton.addTarget(self, action: #selector(searchStudet), for: [.touchUpInside])
+        floatButton.backgroundColor = #colorLiteral(red: 0.9998392463, green: 0.1795342863, blue: 0.3342918754, alpha: 1)
+        view.addSubview(floatButton)
+        
+        // Constraints
+        floatButton.translatesAutoresizingMaskIntoConstraints = false
+       if UIDevice.current.orientation == .portrait {
+            NSLayoutConstraint.activate([
+                floatButton.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -20),
+                floatButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -60),
+                floatButton.widthAnchor.constraint(equalToConstant: 60),
+                floatButton.heightAnchor.constraint(equalToConstant: 60)
+            ])
+        }
+        else  {
+            NSLayoutConstraint.activate([
+                floatButton.rightAnchor.constraint(equalTo: view.rightAnchor, constant: -20),
+                floatButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -60),
+                floatButton.widthAnchor.constraint(equalToConstant: 60),
+                floatButton.heightAnchor.constraint(equalToConstant: 60)
+            ])
+        }
+        // End Constraints
     }
     @objc func getStudentObjt(){
         studentSearched = ""
@@ -184,28 +230,10 @@ extension PrimaryViewController{
         page = 0
         essentialSearch(pagining: false)
     }
-    @objc func goToFavorite(){
-      
-        let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
-        let favoriteVC = storyBoard.instantiateViewController(withIdentifier: "FavoriteVC") as! FavoriteViewController
-        self.navigationController?.pushViewController(favoriteVC, animated: true)
-    }
- 
 }
 
 extension PrimaryViewController{
-    private func createFloatButton(){
-        let floatButton = UIButton()
-        floatButton.frame = CGRect(x: self.view.frame.width - 80, y: self.view.frame.height - 80, width: 60, height: 60)
-        let image = UIImage(named: "search")
-        floatButton.setBackgroundImage(image, for:  .normal)
-        floatButton.contentMode = .scaleAspectFit
-        floatButton.clipsToBounds = true
-        floatButton.layer.cornerRadius = 0.5 * floatButton.bounds.size.width
-        floatButton.addTarget(self, action: #selector(searchStudet), for: [.touchUpInside])
-        floatButton.backgroundColor = setColor(level)
-        view.addSubview(floatButton)
-    }
+
     @objc func searchStudet(){
 
         let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
@@ -227,7 +255,7 @@ extension PrimaryViewController{
     private func essentialSearch(pagining: Bool){
         let parameters: Parameters = [
             "userId": UserDefaults.standard.integer(forKey: "id"),
-            "level": level,
+            "level": self.level,
             "username": self.studentSearched,
             "year": self.year,
             "page": page
@@ -253,5 +281,87 @@ extension PrimaryViewController{
                 print(error)
             }
         }
+    }
+}
+
+extension PrimaryViewController{
+    func setView(){
+        let radius : CGFloat = 10
+        let iColor: UIColor = #colorLiteral(red: 0.737254902, green: 0.1294117647, blue: 0.2941176471, alpha: 0.0)
+        let iBColor : UIColor = #colorLiteral(red: 0.737254902, green: 0.1294117647, blue: 0.2941176471, alpha: 1)
+        let heightB = 35
+        self.myView = UIView(frame: CGRect(x: Int(view.frame.width) - 175, y: 0, width: 170, height: 155))
+        self.myView.backgroundColor = iColor
+
+        // Set Shadow
+        self.myView.layer.shadowColor = UIColor.black.cgColor
+        self.myView.layer.shadowOpacity = 1
+        self.myView.layer.shadowOffset = .zero
+        self.myView.layer.shadowRadius = 10
+        //
+        let button = UIButton(frame: CGRect(x: myView.frame.width - 165, y: 10, width: 160, height: CGFloat(heightB)))
+          button.backgroundColor = iBColor
+          button.setTitle("كل الفئات", for: .normal)
+          button.layer.cornerRadius = radius
+          button.tag = 0
+          button.addTarget(self, action: #selector(buttonAction), for: .touchUpInside)
+        
+        let button1 = UIButton(frame: CGRect(x: myView.frame.width - 165, y: 50, width: 160, height: CGFloat(heightB)))
+          button1.backgroundColor = iBColor
+          button1.setTitle("إبتدائي", for: .normal)
+          button1.layer.cornerRadius = radius
+          button1.addTarget(self, action: #selector(buttonAction), for: .touchUpInside)
+          button1.tag = 1
+        
+        let button2 = UIButton(frame: CGRect(x: myView.frame.width - 165, y: 90, width: 160, height: CGFloat(heightB)))
+          button2.backgroundColor = iBColor
+          button2.setTitle("إعدادي", for: .normal)
+          button2.layer.cornerRadius = radius
+          button2.tag = 2
+          button2.addTarget(self, action: #selector(buttonAction), for: .touchUpInside)
+        
+        let button3 = UIButton(frame: CGRect(x: myView.frame.width - 165, y: 130, width: 160, height: CGFloat(heightB)))
+          button3.backgroundColor = iBColor
+          button3.setTitle("ثانوي", for: .normal)
+          button3.layer.cornerRadius = radius
+          button3.tag = 3
+          button3.addTarget(self, action: #selector(buttonAction), for: .touchUpInside)
+
+            self.myView.addSubview(button)
+            self.myView.addSubview(button1)
+            self.myView.addSubview(button2)
+            self.myView.addSubview(button3)
+    }
+    @objc func buttonAction(sender: UIButton!) {
+        
+        self.removeAllArray()
+        if sender.tag == 0 {
+            self.level = ""
+        }
+        else if sender.tag == 1{
+            self.level = "إبتدائي"
+        }
+        else if sender.tag == 2 {
+            self.level = "إعدادي"
+        }
+        else if sender.tag == 3 {
+            self.level = "ثانوي"
+        }
+        self.essentialSearch(pagining: false)
+        self.myView.removeFromSuperview()
+        self.click = 0
+    }
+ @objc func displayMenu(){
+     
+     if self.click == 0 {
+        
+          setView()
+          view.addSubview(self.myView)
+         self.click = 1
+      }
+     else if self.click == 1 {
+         self.myView.removeFromSuperview()
+         self.click = 0
+     }
     }
 }
