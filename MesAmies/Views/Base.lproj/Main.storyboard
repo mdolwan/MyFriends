@@ -297,7 +297,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QFs-PN-gaP" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1539" y="2114"/>
+            <point key="canvasLocation" x="156" y="2084"/>
         </scene>
         <!--Setting View Controller-->
         <scene sceneID="KbI-j5-c6M">
@@ -318,7 +318,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="gNl-Nn-bik" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="5407.5" y="852.46478873239437"/>
+            <point key="canvasLocation" x="6400" y="2286"/>
         </scene>
         <!--Add Schools View Controller-->
         <scene sceneID="EKO-km-cBs">
@@ -493,7 +493,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ecU-h9-tg9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="6120" y="852.46478873239437"/>
+            <point key="canvasLocation" x="4986" y="2966"/>
         </scene>
         <!--Details User View Controller-->
         <scene sceneID="QIb-Rh-CCr">
@@ -654,7 +654,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9Q0-ck-h3s" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4938.7850467289718" y="2290.4967602591796"/>
+            <point key="canvasLocation" x="4243" y="2286"/>
         </scene>
         <!--Favorite View Controller-->
         <scene sceneID="79l-fo-lNK">
@@ -721,7 +721,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="HE5-VV-dD5" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2539" y="2292"/>
+            <point key="canvasLocation" x="2755" y="2286"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="PLy-7J-a7z">
@@ -739,7 +739,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CnV-Jr-5o0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1539" y="1428"/>
+            <point key="canvasLocation" x="156" y="1424"/>
         </scene>
         <!--Side Menu View Controller-->
         <scene sceneID="jcW-9g-EIL">
@@ -794,7 +794,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="w49-0k-8kT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1039" y="835"/>
+            <point key="canvasLocation" x="2173" y="874"/>
         </scene>
         <!--Main View Controller-->
         <scene sceneID="5j9-p7-FTk">
@@ -809,7 +809,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qTm-9c-A6p" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1758" y="850"/>
+            <point key="canvasLocation" x="2686" y="875"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="4EU-hx-wfb">
@@ -877,7 +877,7 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Rpq-LM-9Rq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
                 <exit id="sH7-1W-b2F" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
-            <point key="canvasLocation" x="5674.7663551401865" y="1562.8509719222463"/>
+            <point key="canvasLocation" x="4939" y="2286"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="faX-zA-2VX">
@@ -896,7 +896,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="MFk-pF-NoT" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4629" y="853"/>
+            <point key="canvasLocation" x="6400" y="1573"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="4pB-5m-HqK">
@@ -915,7 +915,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="v85-wv-5e0" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4228" y="2292"/>
+            <point key="canvasLocation" x="4243" y="1573"/>
         </scene>
         <!--Messenger View Controller-->
         <scene sceneID="T8G-1h-vYp">
@@ -1034,7 +1034,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="O0W-yt-gzb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="5702.8037383177571" y="2290.4967602591796"/>
+            <point key="canvasLocation" x="5651" y="2286"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="NXA-hY-ugd">
@@ -1053,7 +1053,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="IZf-70-3DK" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1792" y="2291"/>
+            <point key="canvasLocation" x="2755" y="1573"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="zAc-jN-fqa">
@@ -1072,7 +1072,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2V1-IM-76Q" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4616.3551401869154" y="1562.8509719222463"/>
+            <point key="canvasLocation" x="4939" y="1573"/>
         </scene>
     </scenes>
     <resources>
