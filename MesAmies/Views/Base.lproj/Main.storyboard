@@ -44,7 +44,7 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="PWT-ik-9gI">
-                        <barButtonItem key="leftBarButtonItem" image="imenu" style="plain" id="KkA-J7-diM" userLabel="Menu">
+                        <barButtonItem key="leftBarButtonItem" image="imenu" style="done" id="KkA-J7-diM" userLabel="Menu">
                             <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                             <connections>
                                 <action selector="displayMenu:" destination="BYZ-38-t0r" id="7h4-FE-Z9y"/>
@@ -1016,7 +1016,7 @@
                     </view>
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="BQd-YL-ZH8">
-                        <barButtonItem key="rightBarButtonItem" image="message" catalog="system" style="plain" id="bnn-W7-nsO" userLabel="Back">
+                        <barButtonItem key="rightBarButtonItem" image="message" catalog="system" style="done" id="bnn-W7-nsO" userLabel="Back">
                             <connections>
                                 <action selector="BackToMessangeri:" destination="zGS-LM-Sjx" id="f5e-Mx-2zF"/>
                             </connections>

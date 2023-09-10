@@ -34,8 +34,6 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     @IBOutlet weak var primaryTableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
-        //
-        //levelSelectButton.menu = demoMenu
         // Setting Menu Button Bar
         // Menu Button Tint Color
         navigationController?.navigationBar.tintColor = .white
@@ -54,7 +52,8 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         primaryTableView.estimatedRowHeight = 270.0; // set to whatever your "average" cell height is
         primaryTableView.register(UINib(nibName: "PrimaryTableViewCell", bundle: nil), forCellReuseIdentifier: "CellPrimary")
     }
-   
+    
+
     @IBAction func displayMenu(_ sender: UIBarButtonItem) {
         displayMenu()
     }
@@ -224,6 +223,7 @@ extension PrimaryViewController{
         // End Constraints
     }
     @objc func getStudentObjt(){
+        displayMenu()
         studentSearched = ""
         year = ""
         removeAllArray()
@@ -235,7 +235,7 @@ extension PrimaryViewController{
 extension PrimaryViewController{
 
     @objc func searchStudet(){
-
+        displayMenu()
         let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
         let searchingVC = storyBoard.instantiateViewController(withIdentifier: "searchVC") as! SearchViewController
         searchingVC.modalPresentationStyle = .overFullScreen

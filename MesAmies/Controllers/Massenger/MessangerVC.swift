@@ -58,7 +58,7 @@ class MessangerVC: UIViewController {
 
     @IBAction func sendMessage(_ sender: Any) {
 
-        socket.emit("message", ["username": senderName, "message": messageTextField.text])
+        socket.emit("message", ["username": senderName, "message": messageTextField.text!] as [String : Any])
     }
 
 
