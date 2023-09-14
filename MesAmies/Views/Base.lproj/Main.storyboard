@@ -59,6 +59,7 @@
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="levelSelectButton" destination="pYz-Qh-zck" id="4r8-WC-qSb"/>
+                        <outlet property="mainView" destination="8bC-Xf-vdC" id="4cU-OM-3r8"/>
                         <outlet property="primaryTableView" destination="5AJ-09-c7T" id="XTb-NR-wRE"/>
                         <outlet property="sideMenuBtn" destination="KkA-J7-diM" id="Bp2-Wv-D2o"/>
                     </connections>

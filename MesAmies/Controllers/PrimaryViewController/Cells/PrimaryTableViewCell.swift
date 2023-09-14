@@ -29,13 +29,12 @@ extension PrimaryTableViewCell {
     func configure(with studentName: String, and studentId: Int, schools: String ) {
 
         studentPrimaryNameLabel.text = studentName
-        allSchoolsOfStudent.text = schools 
+        allSchoolsOfStudent.text = schools // + "  " + schools + "  " + schools
         photoProfile.load(userId: String(studentId), false)
         photoProfile.makeRounded(0)
         photoProfile.blur()
     }
 }
-
 
 
 

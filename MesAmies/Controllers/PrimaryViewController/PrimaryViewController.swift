@@ -9,7 +9,7 @@ import UIKit
 import Alamofire
 
 
-class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, getData {
+class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, getData, UIGestureRecognizerDelegate {
     var repository : RequestService = RequestService()
     
     let listEmptyLabel = UILabel()
@@ -28,6 +28,7 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     var myView = UIView()
     var click : Int = 0
     
+    @IBOutlet var mainView: UIView!
     @IBOutlet weak var levelSelectButton: UIBarButtonItem!
     @IBOutlet var sideMenuBtn: UIBarButtonItem!
     @IBOutlet weak var floatButton: UIButton!
@@ -49,11 +50,22 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         primaryTableView.dataSource = self
         primaryTableView.delegate = self
         primaryTableView.rowHeight = UITableView.automaticDimension;
-        primaryTableView.estimatedRowHeight = 270.0; // set to whatever your "average" cell height is
+        //primaryTableView.estimatedRowHeight = 270.0; // set to whatever your "average" cell height is
         primaryTableView.register(UINib(nibName: "PrimaryTableViewCell", bundle: nil), forCellReuseIdentifier: "CellPrimary")
     }
-    
-
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?)
+    {
+        if touches.first?.view?.tag != 99 {
+            displayMenu()
+        }
+    }
+    // Hide the menu when turn telephone
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        if self.click == 1 {
+            self.myView.removeFromSuperview()
+            self.click = 0
+        }
+    }
     @IBAction func displayMenu(_ sender: UIBarButtonItem) {
         displayMenu()
     }
@@ -292,12 +304,12 @@ extension PrimaryViewController{
         let heightB = 35
         self.myView = UIView(frame: CGRect(x: Int(view.frame.width) - 175, y: 0, width: 170, height: 155))
         self.myView.backgroundColor = iColor
-
         // Set Shadow
         self.myView.layer.shadowColor = UIColor.black.cgColor
         self.myView.layer.shadowOpacity = 1
         self.myView.layer.shadowOffset = .zero
         self.myView.layer.shadowRadius = 10
+        self.myView.tag = 99
         //
         let button = UIButton(frame: CGRect(x: myView.frame.width - 165, y: 10, width: 160, height: CGFloat(heightB)))
           button.backgroundColor = iBColor
@@ -365,3 +377,5 @@ extension PrimaryViewController{
      }
     }
 }
+
+
