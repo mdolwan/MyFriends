@@ -35,6 +35,12 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     @IBOutlet weak var primaryTableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        // guester with menu
+        let viewTapGesture = UITapGestureRecognizer(target: self, action: #selector(viewTapped))
+        viewTapGesture.delegate = self
+        view.addGestureRecognizer(viewTapGesture)
+        // end guester with menu
+        
         // Setting Menu Button Bar
         // Menu Button Tint Color
         navigationController?.navigationBar.tintColor = .white
@@ -53,18 +59,15 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         //primaryTableView.estimatedRowHeight = 270.0; // set to whatever your "average" cell height is
         primaryTableView.register(UINib(nibName: "PrimaryTableViewCell", bundle: nil), forCellReuseIdentifier: "CellPrimary")
     }
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?)
-    {
-        if touches.first?.view?.tag != 99 {
-            displayMenu()
-        }
+    
+   
+    @objc func viewTapped(gestureRecognizer: UITapGestureRecognizer) {
+       hideMenu()
     }
     // Hide the menu when turn telephone
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
-        if self.click == 1 {
-            self.myView.removeFromSuperview()
-            self.click = 0
-        }
+        hideMenu()
+        
     }
     @IBAction func displayMenu(_ sender: UIBarButtonItem) {
         displayMenu()
@@ -235,7 +238,7 @@ extension PrimaryViewController{
         // End Constraints
     }
     @objc func getStudentObjt(){
-        displayMenu()
+        hideMenu()
         studentSearched = ""
         year = ""
         removeAllArray()
@@ -247,7 +250,7 @@ extension PrimaryViewController{
 extension PrimaryViewController{
 
     @objc func searchStudet(){
-        displayMenu()
+        hideMenu()
         let storyBoard : UIStoryboard = UIStoryboard(name: "Main", bundle:nil)
         let searchingVC = storyBoard.instantiateViewController(withIdentifier: "searchVC") as! SearchViewController
         searchingVC.modalPresentationStyle = .overFullScreen
@@ -376,6 +379,12 @@ extension PrimaryViewController{
          self.click = 0
      }
     }
+    
+    private func hideMenu(){
+        if self.click == 1 {
+            self.myView.removeFromSuperview()
+            self.click = 0
+        }
+    }
 }
-
 
