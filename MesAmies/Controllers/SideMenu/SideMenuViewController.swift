@@ -19,7 +19,6 @@ class SideMenuViewController: UIViewController {
     var delegate: SideMenuViewControllerDelegate?
     var defaultHighlightedCell: Int = 0
 
-    
     var menu: [SideMenuModel] = [
         SideMenuModel(icon: UIImage(systemName: "music.note")!, title: "أصدقائي"),
         SideMenuModel(icon: UIImage(systemName: "music.note")!, title: "المفضلة"),
@@ -32,7 +31,6 @@ class SideMenuViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-
         // TableView
         self.sideMenuTableView.delegate = self
         self.sideMenuTableView.dataSource = self
@@ -88,4 +86,6 @@ extension SideMenuViewController: UITableViewDataSource {
 
         self.delegate?.selectedCell(indexPath.row)
     }
+   
+    
 }

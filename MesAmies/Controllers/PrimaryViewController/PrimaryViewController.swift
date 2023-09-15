@@ -35,12 +35,6 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     @IBOutlet weak var primaryTableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
-        // guester with menu
-        let viewTapGesture = UITapGestureRecognizer(target: self, action: #selector(viewTapped))
-        viewTapGesture.delegate = self
-        view.addGestureRecognizer(viewTapGesture)
-        // end guester with menu
-        
         // Setting Menu Button Bar
         // Menu Button Tint Color
         navigationController?.navigationBar.tintColor = .white
@@ -58,10 +52,11 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         primaryTableView.rowHeight = UITableView.automaticDimension;
         //primaryTableView.estimatedRowHeight = 270.0; // set to whatever your "average" cell height is
         primaryTableView.register(UINib(nibName: "PrimaryTableViewCell", bundle: nil), forCellReuseIdentifier: "CellPrimary")
+
     }
     
-   
-    @objc func viewTapped(gestureRecognizer: UITapGestureRecognizer) {
+    
+    @objc func viewTapped(_ sender: UITapGestureRecognizer) {
        hideMenu()
     }
     // Hide the menu when turn telephone
@@ -380,7 +375,8 @@ extension PrimaryViewController{
      }
     }
     
-    private func hideMenu(){
+     func hideMenu(){
+         print("EEE")
         if self.click == 1 {
             self.myView.removeFromSuperview()
             self.click = 0

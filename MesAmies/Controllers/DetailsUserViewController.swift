@@ -10,6 +10,7 @@ import Alamofire
 
 class DetailsUserViewController: UIViewController {
     
+    @IBOutlet weak var goBack: UIBarButtonItem!
     @IBOutlet weak var sideMenuBtn: UIBarButtonItem!
     @IBOutlet weak var friendButton: UIButton!
     @IBOutlet weak var userBanner: UIImageView!
@@ -28,6 +29,7 @@ class DetailsUserViewController: UIViewController {
     var repository : RequestService = RequestService()
     override func viewDidLoad() {
         super.viewDidLoad()
+        goBack.tintColor = .white
         // Menu Button Tint Color
         navigationController?.navigationBar.tintColor = .white
         sideMenuBtn.target = revealViewController()
@@ -57,6 +59,10 @@ class DetailsUserViewController: UIViewController {
         self.navigationController?.pushViewController(goToMessenger, animated: true)
     }
     
+    @IBAction func backToPrimary(_ sender: UIBarButtonItem) {
+        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "_primaryVC") as! PrimaryViewController
+        self.navigationController?.pushViewController(goTodetails, animated: true)
+    }
 }
 
 extension DetailsUserViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate{
@@ -123,6 +129,7 @@ extension DetailsUserViewController{
     func settingController(){
         if friendId ==  UserDefaults.standard.integer(forKey: "id"){
             friendButton.isHidden = true
+            self.navigationItem.rightBarButtonItem = nil
             addButtonToNavigation()
             DispatchQueue.main.async { [self] in
                 self.navigationItem.title = UserDefaults.standard.string(forKey: "pseudo")!

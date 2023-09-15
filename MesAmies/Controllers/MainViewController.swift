@@ -10,8 +10,7 @@ import UIKit
 
 class MainViewController: UIViewController {
     private var sideMenuViewController: SideMenuViewController!
-    
-    
+    private var prymaryVC = PrimaryViewController()
     private var sideMenuShadowView: UIView!
     private var sideMenuRevealWidth: CGFloat = 200
     private let paddingForRotation: CGFloat = 150
@@ -23,7 +22,8 @@ class MainViewController: UIViewController {
     private var sideMenuTrailingConstraint: NSLayoutConstraint!
 
     private var revealSideMenuOnTop: Bool = true
-    
+    var primaryVC = PrimaryViewController()
+
     var gestureEnabled: Bool = true
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -54,7 +54,6 @@ class MainViewController: UIViewController {
         view.insertSubview(self.sideMenuViewController!.view, at: self.revealSideMenuOnTop ? 2 : 0)
         addChild(self.sideMenuViewController!)
         self.sideMenuViewController!.didMove(toParent: self)
-
         // Side Menu AutoLayout
 
         self.sideMenuViewController.view.translatesAutoresizingMaskIntoConstraints = false
@@ -77,9 +76,9 @@ class MainViewController: UIViewController {
        
         // Default Main View Controller
         showViewController(viewController: UINavigationController.self, storyboardId: "primaryVC")
-       
+
     } // viewDidLoad
- 
+
     @objc func refreshData(){}
     func setNavBarAppearance(tintColor: UIColor, barColor: UIColor) {
         let appearance = UINavigationBarAppearance()
@@ -90,6 +89,7 @@ class MainViewController: UIViewController {
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
         UINavigationBar.appearance().isTranslucent = false
         UINavigationBar.appearance().tintColor = tintColor
+
     }
 
     // Keep the state of the side menu (expanded or collapse) in rotation
@@ -111,10 +111,12 @@ class MainViewController: UIViewController {
 
     // Call this Button Action from the View Controller you want to Expand/Collapse when you tap a button
     @IBAction open func revealSideMenu() {
+
         self.sideMenuState(expanded: self.isExpanded ? false : true)
     }
 
     func sideMenuState(expanded: Bool) {
+        
         if expanded {
             self.animateSideMenu(targetPosition: self.revealSideMenuOnTop ? 0 : self.sideMenuRevealWidth) { _ in
                 self.isExpanded = true
@@ -129,9 +131,11 @@ class MainViewController: UIViewController {
             // Animate Shadow (Fade Out)
             UIView.animate(withDuration: 0.5) { self.sideMenuShadowView.alpha = 0.0 }
         }
+  self.primaryVC.hideMenu()
     }
     
     func animateSideMenu(targetPosition: CGFloat, completion: @escaping (Bool) -> ()) {
+
         UIView.animate(withDuration: 0.5, delay: 0, usingSpringWithDamping: 1.0, initialSpringVelocity: 0, options: .layoutSubviews, animations: {
             if self.revealSideMenuOnTop {
                 self.sideMenuTrailingConstraint.constant = targetPosition
@@ -227,6 +231,7 @@ extension MainViewController: SideMenuViewControllerDelegate {
 
 extension MainViewController: UIGestureRecognizerDelegate {
     @objc func TapGestureRecognizer(sender: UITapGestureRecognizer) {
+
         if sender.state == .ended {
             if self.isExpanded {
                 self.sideMenuState(expanded: false)
@@ -236,6 +241,7 @@ extension MainViewController: UIGestureRecognizerDelegate {
 
     // Close side menu when you tap on the shadow background view
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+
         if (touch.view?.isDescendant(of: self.sideMenuViewController.view))! {
             return false
         }
@@ -244,7 +250,7 @@ extension MainViewController: UIGestureRecognizerDelegate {
     
     // Dragging Side Menu
     @objc private func handlePanGesture(sender: UIPanGestureRecognizer) {
-        
+
         guard gestureEnabled == true else { return }
 
         let position: CGFloat = sender.translation(in: self.view).x
@@ -340,6 +346,7 @@ extension UIViewController {
     
     // With this extension you can access the MainViewController from the child view controllers.
     func revealViewController() -> MainViewController? {
+
         var viewController: UIViewController? = self
         
         if viewController != nil && viewController is MainViewController {
@@ -351,6 +358,7 @@ extension UIViewController {
         if viewController is MainViewController {
             return viewController as? MainViewController
         }
+       
         return nil
     }
 }

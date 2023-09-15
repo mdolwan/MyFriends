@@ -638,10 +638,16 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" id="3Tz-ED-EEU">
                         <barButtonItem key="leftBarButtonItem" image="imenu" id="gOv-Uf-7q9"/>
+                        <barButtonItem key="rightBarButtonItem" image="arrowshape.turn.up.backward" catalog="system" style="done" id="0Hg-H6-9Rl">
+                            <connections>
+                                <action selector="backToPrimary:" destination="Zyh-4c-mo3" id="LEI-HL-TtW"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
                     <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="friendButton" destination="ZvZ-Vp-CfA" id="pc2-p6-HTb"/>
+                        <outlet property="goBack" destination="0Hg-H6-9Rl" id="phM-A8-mnp"/>
                         <outlet property="goToMessanger" destination="Z4p-m4-QJ6" id="pxS-J3-E80"/>
                         <outlet property="profilePhoto" destination="Sa5-Ku-AE1" id="TMQ-A7-Ty5"/>
                         <outlet property="profilePhotoButton" destination="Rf4-sg-QRi" id="kfw-mc-2xL"/>
@@ -1075,6 +1081,7 @@
     </scenes>
     <resources>
         <image name="BG" width="1098" height="1024"/>
+        <image name="arrowshape.turn.up.backward" catalog="system" width="128" height="104"/>
         <image name="dot" width="50" height="50"/>
         <image name="imenu" width="25" height="25"/>
         <image name="message" catalog="system" width="128" height="116"/>
