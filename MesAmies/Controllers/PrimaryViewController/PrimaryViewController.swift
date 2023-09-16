@@ -28,6 +28,7 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     var myView = UIView()
     var click : Int = 0
     
+    
     @IBOutlet var mainView: UIView!
     @IBOutlet weak var levelSelectButton: UIBarButtonItem!
     @IBOutlet var sideMenuBtn: UIBarButtonItem!
@@ -375,7 +376,7 @@ extension PrimaryViewController{
      }
     }
     
-     func hideMenu(){
+    @objc func hideMenu(){
          print("EEE")
         if self.click == 1 {
             self.myView.removeFromSuperview()

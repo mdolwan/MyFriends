@@ -10,7 +10,6 @@ import UIKit
 
 class MainViewController: UIViewController {
     private var sideMenuViewController: SideMenuViewController!
-    private var prymaryVC = PrimaryViewController()
     private var sideMenuShadowView: UIView!
     private var sideMenuRevealWidth: CGFloat = 200
     private let paddingForRotation: CGFloat = 150
@@ -131,7 +130,7 @@ class MainViewController: UIViewController {
             // Animate Shadow (Fade Out)
             UIView.animate(withDuration: 0.5) { self.sideMenuShadowView.alpha = 0.0 }
         }
-  self.primaryVC.hideMenu()
+  primaryVC.hideMenu()
     }
     
     func animateSideMenu(targetPosition: CGFloat, completion: @escaping (Bool) -> ()) {

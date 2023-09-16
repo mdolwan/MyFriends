@@ -60,8 +60,9 @@ class DetailsUserViewController: UIViewController {
     }
     
     @IBAction func backToPrimary(_ sender: UIBarButtonItem) {
-        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "_primaryVC") as! PrimaryViewController
-        self.navigationController?.pushViewController(goTodetails, animated: true)
+//        let goTodetails = storyboard?.instantiateViewController(withIdentifier: "_primaryVC") as! PrimaryViewController
+//        self.navigationController?.pushViewController(goTodetails, animated: true)
+        _ = navigationController?.popViewController(animated: true)
     }
 }
 
