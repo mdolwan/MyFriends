@@ -130,7 +130,7 @@ class MainViewController: UIViewController {
             // Animate Shadow (Fade Out)
             UIView.animate(withDuration: 0.5) { self.sideMenuShadowView.alpha = 0.0 }
         }
-  primaryVC.hideMenu()
+        NotificationCenter.default.post(name: Notification.Name(rawValue: "PlayerVisibilityNeedsToBeUpdate"), object: show)
     }
     
     func animateSideMenu(targetPosition: CGFloat, completion: @escaping (Bool) -> ()) {

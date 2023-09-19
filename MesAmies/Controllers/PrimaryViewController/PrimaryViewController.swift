@@ -36,6 +36,10 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     @IBOutlet weak var primaryTableView: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()
+        // Notification for hide Menu
+        NotificationCenter.default.addObserver(self, selector: #selector(playerVisibilityNeedsChangeNotification(notif:)), name: Notification.Name(rawValue: "PlayerVisibilityNeedsToBeUpdate"), object: nil)
+
+        // End The Notification
         // Setting Menu Button Bar
         // Menu Button Tint Color
         navigationController?.navigationBar.tintColor = .white
@@ -377,11 +381,13 @@ extension PrimaryViewController{
     }
     
     @objc func hideMenu(){
-         print("EEE")
         if self.click == 1 {
             self.myView.removeFromSuperview()
             self.click = 0
         }
+    }
+    @objc func playerVisibilityNeedsChangeNotification(notif: Notification) {
+        self.hideMenu()
     }
 }
 
