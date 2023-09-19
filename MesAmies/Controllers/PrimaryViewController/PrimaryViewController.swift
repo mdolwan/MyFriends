@@ -38,7 +38,6 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         super.viewDidLoad()
         // Notification for hide Menu
         NotificationCenter.default.addObserver(self, selector: #selector(playerVisibilityNeedsChangeNotification(notif:)), name: Notification.Name(rawValue: "PlayerVisibilityNeedsToBeUpdate"), object: nil)
-
         // End The Notification
         // Setting Menu Button Bar
         // Menu Button Tint Color

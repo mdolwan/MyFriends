@@ -21,7 +21,6 @@ class MainViewController: UIViewController {
     private var sideMenuTrailingConstraint: NSLayoutConstraint!
 
     private var revealSideMenuOnTop: Bool = true
-    var primaryVC = PrimaryViewController()
 
     var gestureEnabled: Bool = true
     override func viewDidLoad() {
@@ -122,6 +121,7 @@ class MainViewController: UIViewController {
             }
             // Animate Shadow (Fade In)
             UIView.animate(withDuration: 0.5) { self.sideMenuShadowView.alpha = 0.6 }
+            NotificationCenter.default.post(name: Notification.Name(rawValue: "PlayerVisibilityNeedsToBeUpdate"), object: show)
         }
         else {
             self.animateSideMenu(targetPosition: self.revealSideMenuOnTop ? ( self.sideMenuRevealWidth + self.paddingForRotation) : 0) { _ in
@@ -130,7 +130,6 @@ class MainViewController: UIViewController {
             // Animate Shadow (Fade Out)
             UIView.animate(withDuration: 0.5) { self.sideMenuShadowView.alpha = 0.0 }
         }
-        NotificationCenter.default.post(name: Notification.Name(rawValue: "PlayerVisibilityNeedsToBeUpdate"), object: show)
     }
     
     func animateSideMenu(targetPosition: CGFloat, completion: @escaping (Bool) -> ()) {

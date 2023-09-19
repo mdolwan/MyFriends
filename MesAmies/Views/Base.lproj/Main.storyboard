@@ -322,7 +322,7 @@
         <scene sceneID="EKO-km-cBs">
             <objects>
                 <viewController storyboardIdentifier="addschools" modalPresentationStyle="fullScreen" id="XC9-dj-MgF" customClass="AddSchoolsViewController" customModule="MesAmies" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="T6G-Fm-Wzx">
+                    <view key="view" contentMode="scaleToFill" ambiguous="YES" id="T6G-Fm-Wzx">
                         <rect key="frame" x="0.0" y="0.0" width="428" height="926"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
@@ -473,7 +473,9 @@
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
                             <constraint firstItem="9wR-53-BwA" firstAttribute="trailing" secondItem="T6G-Fm-Wzx" secondAttribute="trailingMargin" id="7Qo-ve-6PB"/>
+                            <constraint firstItem="9wR-53-BwA" firstAttribute="centerY" secondItem="T6G-Fm-Wzx" secondAttribute="centerY" id="NHG-Hh-WuQ"/>
                             <constraint firstItem="Wgb-MK-EMX" firstAttribute="centerX" secondItem="9wR-53-BwA" secondAttribute="centerX" id="aTg-r1-vsv"/>
+                            <constraint firstItem="9wR-53-BwA" firstAttribute="centerX" secondItem="T6G-Fm-Wzx" secondAttribute="centerX" id="aa6-O6-Pam"/>
                             <constraint firstItem="9wR-53-BwA" firstAttribute="top" secondItem="4Gc-xW-7e6" secondAttribute="top" constant="50" id="gDB-Ns-IKz"/>
                             <constraint firstItem="Wgb-MK-EMX" firstAttribute="top" secondItem="9wR-53-BwA" secondAttribute="bottom" constant="25" id="m7t-HK-3lr"/>
                             <constraint firstItem="9wR-53-BwA" firstAttribute="leading" secondItem="T6G-Fm-Wzx" secondAttribute="leadingMargin" id="oea-0y-EcT"/>
@@ -491,7 +493,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ecU-h9-tg9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4986" y="2966"/>
+            <point key="canvasLocation" x="4242" y="2959"/>
         </scene>
         <!--Details User View Controller-->
         <scene sceneID="QIb-Rh-CCr">
