@@ -369,7 +369,5 @@ extension MessengerViewController{
      let time = time.components(separatedBy:  " ")[1]
    return (date ,time)
     }
-    
-
 }
 

@@ -39,6 +39,9 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
         // Notification for hide Menu
         NotificationCenter.default.addObserver(self, selector: #selector(playerVisibilityNeedsChangeNotification(notif:)), name: Notification.Name(rawValue: "PlayerVisibilityNeedsToBeUpdate"), object: nil)
         // End The Notification
+        // Detect The Click on NavigationBar
+        let tap = UITapGestureRecognizer(target: self, action: #selector(hideMenu))
+        self.navigationController?.navigationBar.addGestureRecognizer(tap)
         // Setting Menu Button Bar
         // Menu Button Tint Color
         navigationController?.navigationBar.tintColor = .white
@@ -115,6 +118,7 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        hideMenu()
         let goTodetails = storyboard?.instantiateViewController(withIdentifier: "DetailsVC") as! DetailsUserViewController
           goTodetails.friendName = finalIdNameArray[indexPath.row]
           goTodetails.friendId = finalIdArray[indexPath.row]
