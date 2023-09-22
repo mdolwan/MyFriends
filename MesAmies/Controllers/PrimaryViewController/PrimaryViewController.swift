@@ -118,7 +118,10 @@ class PrimaryViewController: UIViewController, UITableViewDelegate, UITableViewD
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        hideMenu()
+      if self.click == 1 {
+            self.hideMenu()
+            return
+        }
         let goTodetails = storyboard?.instantiateViewController(withIdentifier: "DetailsVC") as! DetailsUserViewController
           goTodetails.friendName = finalIdNameArray[indexPath.row]
           goTodetails.friendId = finalIdArray[indexPath.row]
