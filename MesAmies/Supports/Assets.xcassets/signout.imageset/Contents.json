@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "favorite-heart-icon-love-symbol-600w-2117757545.png",
+      "filename" : "signout.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "favorite-heart-icon-love-symbol-600w-2117757545@2x.png",
+      "filename" : "signout@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "favorite-heart-icon-love-symbol-600w-2117757545@3x.png",
+      "filename" : "signout@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
