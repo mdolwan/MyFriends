@@ -22,8 +22,8 @@ class SideMenuViewController: UIViewController {
     var menu: [SideMenuModel] = [
         SideMenuModel(icon: UIImage(named: "friends")!, title: "أصدقائي"),
        // SideMenuModel(icon: UIImage(systemName: "person.fill")!, title: "المفضلة"),
-        SideMenuModel(icon: UIImage(systemName: "film.fill")!, title: "المفضلة"),
-        SideMenuModel(icon: UIImage(systemName: "film.fill")!, title: "حسابي"),
+        SideMenuModel(icon: UIImage(named: "favorite")!, title: "المفضلة"),
+        SideMenuModel(icon: UIImage( named: "myCompte")!, title: "حسابي"),
         SideMenuModel(icon: UIImage(named: "message")!, title: "مراسلاتي"),
         SideMenuModel(icon: UIImage(named: "setting")!, title: "إعدادات"),
         SideMenuModel(icon: UIImage(named: "signout")!, title: "تسجيل خروج"),

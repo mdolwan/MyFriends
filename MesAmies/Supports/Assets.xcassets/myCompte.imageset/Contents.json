@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "kisspng-computer-icons-user-clip-art-my-account-icon-5b388d4ae96c30.7256975815304328429561.png",
+      "filename" : "myaccount.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "kisspng-computer-icons-user-clip-art-my-account-icon-5b388d4ae96c30.7256975815304328429561@2x.png",
+      "filename" : "myaccount@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "kisspng-computer-icons-user-clip-art-my-account-icon-5b388d4ae96c30.7256975815304328429561@3x.png",
+      "filename" : "myaccount@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
