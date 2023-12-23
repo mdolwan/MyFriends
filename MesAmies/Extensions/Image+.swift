@@ -14,7 +14,6 @@ extension UIImageView {
         
         layer.borderWidth = CGFloat(border)
         //layer.masksToBounds = false
-        
         layer.borderColor = UIColor.white.cgColor
         layer.cornerRadius = self.frame.size.width / 2
         clipsToBounds = true
@@ -30,13 +29,13 @@ extension UIImageView {
                 if let data = try? Data(contentsOf: url!) {
                     if let image = UIImage(data: data) {
                         DispatchQueue.main.async {
-                            self?.image = image
+                             self?.image = image
                         }
                     }
                 }
                 else {
                     DispatchQueue.main.async {
-                        self?.image = UIImage(named: "7047744")
+                         self?.image = UIImage(named: "7047744")
                     }
                 }
             }
@@ -52,29 +51,11 @@ extension UIImageView {
     }
 }
 
-extension UIImage {
-    
-    func blur(_ radius: Double) -> UIImage? {
-        if let img = CIImage(image: self) {
-            return UIImage(ciImage: img.applyingGaussianBlur(sigma: radius))
-        }
-        return nil
-    }
-    
-    func addBlurTo() -> UIImage? {
-        guard let ciImg = CIImage(image: self) else { return nil }
-        let blur = CIFilter(name: "CIGaussianBlur")
-        blur?.setValue(ciImg, forKey: kCIInputImageKey)
-        blur?.setValue(5.0, forKey: kCIInputRadiusKey)
-        if let outputImg = blur?.outputImage {
-            return UIImage(ciImage: outputImg)
-        }
-        return nil
-    }
-}
 class RoundButton: UIButton {
     override func layoutSubviews() {
         super.layoutSubviews()
         layer.cornerRadius = bounds.height / 2
     }
 }
+
+
