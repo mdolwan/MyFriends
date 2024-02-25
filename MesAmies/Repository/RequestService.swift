@@ -11,7 +11,7 @@ import Alamofire
 final class RequestService {
     
     // MARK: - Properties
-    let api =  "http://localhost/MyFriends/"
+    let api =  "http://localhost/MyFriends/PHP/"
     private let session: AlamofireSession
     // MARK: - Initializer
     var url: URL!

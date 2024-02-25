@@ -42,7 +42,6 @@ class AddSchoolsViewController: UIViewController, UIPickerViewDelegate, UIPicker
         super.viewDidLoad()
         getNoOfSchool()
         navigationItem.leftBarButtonItem = UIBarButtonItem(title: "Back", style: .done, target: self, action: #selector(addTapped))
-        //let black = UIColor.black // 1.0 alpha
         self.view.backgroundColor = UIColor.black.withAlphaComponent(0.0) // 0.5 alpha
         //customizing the dialog box view
         mainView.layer.cornerRadius = 6.0
