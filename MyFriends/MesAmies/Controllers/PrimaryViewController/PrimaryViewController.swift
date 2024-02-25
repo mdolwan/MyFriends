@@ -372,6 +372,7 @@ extension PrimaryViewController{
         self.myView.removeFromSuperview()
         self.click = 0
     }
+    
  @objc func displayMenu(){
      
      if self.click == 0 {

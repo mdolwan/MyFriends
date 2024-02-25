@@ -155,7 +155,6 @@ final class RequestService {
         }
     }
        
-   
     func getAllCity(url:String, method: HTTPMethod, parameters: Parameters, callback: @escaping(Result<City,RequestError>) -> Void){
         let urlFull = URL(string: api + url)
         session.requestCity(url: urlFull!, method: HTTPMethod.post, parameters: parameters) { dataResponse in
