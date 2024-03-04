@@ -302,21 +302,81 @@
             <objects>
                 <viewController storyboardIdentifier="SettingsNavID" modalPresentationStyle="fullScreen" id="yEt-J4-Gw2" customClass="SettingViewController" customModule="MesAmies" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="2vH-vn-Vv4">
-                        <rect key="frame" x="0.0" y="0.0" width="428" height="926"/>
+                        <rect key="frame" x="0.0" y="0.0" width="428" height="1100"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nq5-vt-mpp">
+                                <rect key="frame" x="0.0" y="91" width="428" height="975"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="b4P-NS-6gf">
+                                        <rect key="frame" x="0.0" y="0.0" width="428" height="1000"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cTF-lg-RjI">
+                                                <rect key="frame" x="163" y="120" width="75" height="35"/>
+                                                <color key="backgroundColor" red="0.66899543490000002" green="0.76859849690000004" blue="0.67397411009999997" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kDG-iY-DuV">
+                                                <rect key="frame" x="163" y="594" width="75" height="35"/>
+                                                <color key="backgroundColor" systemColor="systemBrownColor"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                            </button>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MV0-xi-gZn">
+                                                <rect key="frame" x="163" y="933" width="75" height="35"/>
+                                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                            </button>
+                                        </subviews>
+                                        <color key="backgroundColor" systemColor="systemPinkColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="cTF-lg-RjI" secondAttribute="trailing" constant="20" symbolic="YES" id="634-9K-LPs"/>
+                                            <constraint firstAttribute="bottom" secondItem="MV0-xi-gZn" secondAttribute="bottom" constant="32" id="I1H-eq-Yi3"/>
+                                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="MV0-xi-gZn" secondAttribute="trailing" constant="20" symbolic="YES" id="OSm-Cf-rnj"/>
+                                            <constraint firstItem="cTF-lg-RjI" firstAttribute="leading" secondItem="b4P-NS-6gf" secondAttribute="leading" constant="163" id="WuA-4q-ggM"/>
+                                            <constraint firstItem="cTF-lg-RjI" firstAttribute="leading" secondItem="kDG-iY-DuV" secondAttribute="leading" id="XjS-c7-Xh6"/>
+                                            <constraint firstAttribute="bottom" secondItem="kDG-iY-DuV" secondAttribute="bottom" constant="371" id="bv5-7G-ONz"/>
+                                            <constraint firstAttribute="height" constant="1000" id="ec3-HF-isX"/>
+                                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="kDG-iY-DuV" secondAttribute="trailing" constant="20" symbolic="YES" id="klz-iR-PYq"/>
+                                            <constraint firstItem="cTF-lg-RjI" firstAttribute="leading" secondItem="MV0-xi-gZn" secondAttribute="leading" id="qM0-2u-HCw"/>
+                                            <constraint firstItem="cTF-lg-RjI" firstAttribute="top" secondItem="b4P-NS-6gf" secondAttribute="top" constant="120" id="zKh-10-BuE"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemTealColor"/>
+                                <constraints>
+                                    <constraint firstItem="b4P-NS-6gf" firstAttribute="bottom" secondItem="5ug-33-iUY" secondAttribute="bottom" id="4nU-a0-2zY"/>
+                                    <constraint firstItem="b4P-NS-6gf" firstAttribute="trailing" secondItem="5ug-33-iUY" secondAttribute="trailing" id="7WQ-4v-PaK"/>
+                                    <constraint firstItem="b4P-NS-6gf" firstAttribute="leading" secondItem="5ug-33-iUY" secondAttribute="leading" id="VaL-fU-oND"/>
+                                    <constraint firstItem="b4P-NS-6gf" firstAttribute="top" secondItem="5ug-33-iUY" secondAttribute="top" id="Wtj-DN-Ccu"/>
+                                    <constraint firstItem="b4P-NS-6gf" firstAttribute="width" secondItem="bly-4x-SsJ" secondAttribute="width" id="khA-3Q-UjL"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="5ug-33-iUY"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="bly-4x-SsJ"/>
+                            </scrollView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="ofk-S0-lGZ"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="Nq5-vt-mpp" firstAttribute="top" secondItem="ofk-S0-lGZ" secondAttribute="top" id="40k-6n-TMe"/>
+                            <constraint firstItem="Nq5-vt-mpp" firstAttribute="leading" secondItem="ofk-S0-lGZ" secondAttribute="leading" id="Mph-LP-eGc"/>
+                            <constraint firstItem="Nq5-vt-mpp" firstAttribute="bottom" secondItem="ofk-S0-lGZ" secondAttribute="bottom" id="k3z-7a-Arw"/>
+                            <constraint firstItem="Nq5-vt-mpp" firstAttribute="trailing" secondItem="ofk-S0-lGZ" secondAttribute="trailing" id="xZP-Sa-eL3"/>
+                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="Anl-xH-vSm">
                         <barButtonItem key="leftBarButtonItem" image="imenu" style="done" id="6na-xi-tDj"/>
                     </navigationItem>
+                    <size key="freeformSize" width="428" height="1100"/>
                     <connections>
                         <outlet property="sideMenuBtn" destination="6na-xi-tDj" id="LRQ-JW-LGn"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="gNl-Nn-bik" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="6400" y="2286"/>
+            <point key="canvasLocation" x="6399.5327102803731" y="2285.9611231101512"/>
         </scene>
         <!--Add Schools View Controller-->
         <scene sceneID="EKO-km-cBs">
@@ -1091,7 +1151,7 @@
             <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="secondarySystemBackgroundColor">
-            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
         <systemColor name="secondarySystemGroupedBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -1100,7 +1160,16 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemBlueColor">
-            <color red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBrownColor">
+            <color red="0.63529411764705879" green="0.51764705882352946" blue="0.36862745098039218" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemPinkColor">
+            <color red="1" green="0.17647058823529413" blue="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemTealColor">
+            <color red="0.18823529411764706" green="0.69019607843137254" blue="0.7803921568627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
