@@ -12,19 +12,50 @@ class SignInViewController: UIViewController, UITextFieldDelegate {
     
     var repository : RequestService = RequestService()
     var isSignIn = true
-    // var schools : [SchoolElement] = []
+    let toggleButton = UIButton(type: .custom)
     @IBOutlet weak var nameTextField: UITextField!
     @IBOutlet weak var confirmTextField: UITextField!
-    @IBOutlet weak var passWordTestField: UITextField!
+    @IBOutlet weak var passWordTextField: UITextField!
     @IBOutlet weak var emailTextField: UITextField!
     @IBOutlet weak var resetEmailBtn: UIButton!
     @IBOutlet weak var signInUpBtn: UIButton!
     @IBOutlet weak var changeModeSign: UIButton!
     override func viewDidLoad() {
         super.viewDidLoad()
-        emailTextField.delegate = self
-        passWordTestField.delegate = self
+       // emailTextField.delegate = self
+       // passWordTextField.delegate = self
     }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        setEyeButton()
+    }
+    func setEyeButton() {
+       
+        toggleButton.setImage(UIImage(named: "eye_closed.png"), for: .normal)
+        toggleButton.setImage(UIImage(named: "eye_open.png"), for: .selected)
+            
+            toggleButton.translatesAutoresizingMaskIntoConstraints = false
+            passWordTextField.addSubview(toggleButton)
+            
+            // Add constraints to position the button inside the text field
+            NSLayoutConstraint.activate([
+                toggleButton.trailingAnchor.constraint(equalTo: passWordTextField.trailingAnchor, constant: -5),
+                toggleButton.centerYAnchor.constraint(equalTo: passWordTextField.centerYAnchor),
+                toggleButton.widthAnchor.constraint(equalToConstant: 30),
+                toggleButton.heightAnchor.constraint(equalTo: passWordTextField.heightAnchor)
+            ])
+            
+            toggleButton.contentMode = .scaleAspectFit
+            toggleButton.addTarget(self, action: #selector(togglePasswordVisibility(_:)), for: .touchUpInside)
+
+    }
+    @objc func togglePasswordVisibility(_ sender: UIButton) {
+            // Toggle the isSecureTextEntry property of the passwordTextField
+            passWordTextField.isSecureTextEntry.toggle()
+            // Change the button title accordingly
+            toggleButton.isSelected = !toggleButton.isSelected
+        }
     
     @IBAction func pressedButton(_ sender: Any) {
         
@@ -34,7 +65,7 @@ class SignInViewController: UIViewController, UITextFieldDelegate {
             return
         }
         if isSignIn == false {
-            if passWordTestField.text != confirmTextField.text {
+            if passWordTextField.text != confirmTextField.text {
                 showSimpleAlert(withTitle: "Error", andDescription: "Verify Your Password, Please!")
                 return
             }
@@ -43,7 +74,7 @@ class SignInViewController: UIViewController, UITextFieldDelegate {
             if isSignIn  {
                 guard
                     let useremail = emailTextField.text,
-                    let password  = passWordTestField.text
+                    let password  = passWordTextField.text
                 else { return }
                 
                 let parameters: Parameters = [
@@ -76,7 +107,7 @@ class SignInViewController: UIViewController, UITextFieldDelegate {
             } else {
                 guard
                     let useremail = emailTextField.text,
-                    let password = passWordTestField.text,
+                    let password = passWordTextField.text,
                     let username = nameTextField.text
                 else { return }
                 
@@ -163,7 +194,5 @@ extension SignInViewController {
             return emailTest.evaluate(with: testStr)
         }
 }
-
-
 
 

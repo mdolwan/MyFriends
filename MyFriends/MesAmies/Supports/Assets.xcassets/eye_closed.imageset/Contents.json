@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "logo_mesAmies.png",
+      "filename" : "eye_closed.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "logo_mesAmies@2x.png",
+      "filename" : "eye_closed@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "logo_mesAmies@3x.png",
+      "filename" : "eye_closed@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
