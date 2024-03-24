@@ -43,7 +43,9 @@ class SignInViewController: UIViewController, UITextFieldDelegate {
                 toggleButton.trailingAnchor.constraint(equalTo: passWordTextField.trailingAnchor, constant: -5),
                 toggleButton.centerYAnchor.constraint(equalTo: passWordTextField.centerYAnchor),
                 toggleButton.widthAnchor.constraint(equalToConstant: 30),
-                toggleButton.heightAnchor.constraint(equalTo: passWordTextField.heightAnchor)
+                toggleButton.heightAnchor.constraint(equalToConstant: 25)
+                //toggleButton.heightAnchor.constraint(equalTo: passWordTextField.heightAnchor)
+                
             ])
             
             toggleButton.contentMode = .scaleAspectFit
